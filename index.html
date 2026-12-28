@@ -22,6 +22,21 @@
       --sidebar-w: 250px;
     }
 
+    [data-theme="light"] {
+      --red: #dc2626;
+      --red-dark: #b91c1c;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --white: #ffffff;
+      --bg: #f9fafb;
+      --ink: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #d97706;
+    }
+
     *, *::before, *::after {
       box-sizing: border-box;
     }
@@ -518,6 +533,7 @@
           <h1 id="pageTitle">Home</h1>
         </div>
         <div style="display:flex;align-items:center;gap:0.75rem;">
+          <button class="btn" id="themeToggle" type="button" style="padding:0.35rem 0.7rem;font-size:0.82rem;" aria-label="Toggle theme">☀️ Light</button>
           <button class="btn" id="langToggle" type="button" style="padding:0.35rem 0.7rem;font-size:0.82rem;" aria-label="Switch language">தமிழ்</button>
           <div class="user-chip" id="userChip" title="Manage account">
             <div class="avatar" id="userAvatar">D</div>
@@ -748,6 +764,18 @@
 
   <script>
     (() => {
+      let currentTheme = localStorage.getItem("shielda-theme") || "dark";
+      function applyTheme(theme) {
+        currentTheme = theme;
+        document.documentElement.setAttribute("data-theme", theme);
+        localStorage.setItem("shielda-theme", theme);
+        document.getElementById("themeToggle").textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
+      }
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        applyTheme(currentTheme === "dark" ? "light" : "dark");
+      });
+      applyTheme(currentTheme);
+
       const i18n = {
         en: {
           nav: { home: "Home", dashboard: "User Dashboard", awareness: "Awareness Learning", topics: "Safety Modules", quiz: "Quiz & Scenarios", progress: "Progress Tracker", reference: "Reference Guide", reporting: "Reporting Resources", help: "FAQ & About", account: "Sign In / Register" },

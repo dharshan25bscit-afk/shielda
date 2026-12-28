@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shielda — Online Fraud Awareness</title>
+  <style>
+    :root {
+      --red: #dc2626;
+      --red-dark: #b91c1c;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --white: #ffffff;
+      --bg: #f9fafb;
+      --ink: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --ok: #15803d;
+      --warn: #d97706;
+      --radius: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .hero {
+      padding: 3rem 0 2rem;
+      background: linear-gradient(180deg, var(--red-soft) 0%, var(--bg) 100%);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 620px;
+    }
+
+    section {
+      padding: 1.75rem 0;
+    }
+
+    h2.sec-title {
+      margin: 0 0 1rem;
+      font-size: 1.35rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.3rem;
+    }
+
+    .card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+      color: var(--red);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .checker {
+      border-color: var(--red-border);
+    }
+
+    .check-list {
+      display: grid;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .check-list label {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.65rem 0.85rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .risk-box {
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--ok);
+    }
+
+    .steps {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.94rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 0;
+      margin-top: 1.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 900px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 0.65rem;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="landing.html" aria-label="Shielda home">
+        <img src="shielda-logo.svg" alt="Shielda" height="34" />
+      </a>
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="landing.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="awareness.html">Awareness</a>
+        <a href="phishing.html">Phishing</a>
+        <a href="password-awareness.html">Passwords</a>
+        <a href="fraud-awareness.html" class="active">Fraud</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="container">
+      <span class="badge">Safety Guide</span>
+      <h1>Online Fraud Awareness</h1>
+      <p>Recognize common digital scams early and learn how to protect your money, identity, and personal accounts.</p>
+    </div>
+  </div>
+
+  <main class="container">
+    <section>
+      <h2 class="sec-title">Common Types of Online Fraud</h2>
+      <div class="grid-4">
+        <div class="card">
+          <h3>Payment &amp; OTP Scams</h3>
+          <p>Scammers trick victims into sharing one-time passwords or approving fake "refund" requests.</p>
+        </div>
+        <div class="card">
+          <h3>Fake Shopping Sites</h3>
+          <p>Cloned storefronts offering unrealistic discounts that collect card details without shipping goods.</p>
+        </div>
+        <div class="card">
+          <h3>Job &amp; Task Scams</h3>
+          <p>Unrealistic pay-per-task offers that ask you to deposit money upfront to "unlock" earnings.</p>
+        </div>
+        <div class="card">
+          <h3>Impersonation Calls</h3>
+          <p>Callers pretending to be bank staff, couriers, or tech support pressuring you for remote access.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card checker">
+        <h2 class="sec-title" style="margin-bottom:0.4rem;">Quick Scam Red-Flag Checklist</h2>
+        <p style="margin:0 0 1rem;color:var(--muted);font-size:0.9rem;">Tick any warning signs that apply to a message, call, or offer you received:</p>
+        <div class="check-list" id="flagList">
+          <label><input type="checkbox" class="flag-cb" /> It pressures you to pay or respond immediately.</label>
+          <label><input type="checkbox" class="flag-cb" /> It asks for an OTP, PIN, CVV, or password.</label>
+          <label><input type="checkbox" class="flag-cb" /> The deal or job reward sounds too good to be true.</label>
+          <label><input type="checkbox" class="flag-cb" /> It asks for payment via gift cards, crypto, or an unknown link.</label>
+          <label><input type="checkbox" class="flag-cb" /> It tells you to install a remote-access app on your device.</label>
+        </div>
+        <div class="risk-box" id="riskBox" role="status">0 warning signs selected — stay cautious and verify the source.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card">
+        <h2 class="sec-title" style="margin-bottom:0.65rem;">If You Suspect Fraud</h2>
+        <ol class="steps">
+          <li><strong>Stop communicating</strong> immediately and do not send money or codes.</li>
+          <li><strong>Contact your bank</strong> directly using the official number on the back of your card.</li>
+          <li><strong>Save evidence</strong> such as screenshots, transaction IDs, phone numbers, and messages.</li>
+          <li><strong>Change passwords</strong> and enable MFA on any affected accounts.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">&copy; 2026 Shielda — Online Fraud Awareness.</div>
+  </footer>
+
+  <script>
+    const checkboxes = document.querySelectorAll(".flag-cb");
+    const riskBox = document.getElementById("riskBox");
+
+    function updateRisk() {
+      const count = document.querySelectorAll(".flag-cb:checked").length;
+      if (count === 0) {
+        riskBox.style.color = "var(--ok)";
+        riskBox.textContent = "0 warning signs selected — stay cautious and verify the source.";
+      } else if (count <= 2) {
+        riskBox.style.color = "var(--warn)";
+        riskBox.textContent = `${count} warning sign${count > 1 ? "s" : ""} selected — pause and verify independently before acting.`;
+      } else {
+        riskBox.style.color = "var(--red)";
+        riskBox.textContent = `${count} warning signs selected — high likelihood of fraud. Do not share information or send money.`;
+      }
+    }
+
+    checkboxes.forEach((cb) => cb.addEventListener("change", updateRisk));
+  </script>
+</body>
+</html>

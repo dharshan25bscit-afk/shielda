@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shielda — Sign In</title>
+  <style>
+    :root {
+      --red: #dc2626;
+      --red-dark: #b91c1c;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --white: #ffffff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 16px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+      background: linear-gradient(160deg, var(--red-soft) 0%, var(--white) 55%);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+    }
+
+    .auth-card {
+      width: min(440px, 100%);
+      background: var(--white);
+      border: 1px solid var(--red-border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: 0 20px 50px rgba(220, 38, 38, 0.08);
+    }
+
+    .logo-link {
+      display: inline-block;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .field {
+      margin-bottom: 1rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 0.68rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font: inherit;
+      transition: border-color 0.15s ease;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--red);
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .check {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--muted);
+    }
+
+    a.accent {
+      color: var(--red);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    a.accent:hover {
+      text-decoration: underline;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.72rem 1rem;
+      border: none;
+      border-radius: 10px;
+      background: var(--red);
+      color: var(--white);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--red-dark);
+    }
+
+    .msg {
+      margin-top: 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--red);
+      min-height: 1.2em;
+    }
+
+    .footer-links {
+      margin-top: 1.25rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .back-home {
+      display: block;
+      margin-top: 0.6rem;
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="auth-card">
+    <a href="landing.html" class="logo-link" aria-label="Shielda home">
+      <img src="shielda-logo.svg" alt="Shielda" height="36" />
+    </a>
+    <h1>Welcome back</h1>
+    <p class="subtitle">Sign in to access your Shielda dashboard.</p>
+
+    <form id="loginForm">
+      <div class="field">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="you@example.com" required autocomplete="email" />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password" required autocomplete="current-password" />
+      </div>
+      <div class="row">
+        <label class="check">
+          <input type="checkbox" id="remember" checked />
+          Remember me
+        </label>
+        <a href="landing.html#get-started" class="accent">Need help?</a>
+      </div>
+      <button type="submit" class="btn">Sign In</button>
+      <div class="msg" id="loginMsg" role="status"></div>
+    </form>
+
+    <div class="footer-links">
+      Don't have an account? <a href="register.html" class="accent">Create one</a>
+      <a href="landing.html" class="accent back-home">&larr; Back to landing page</a>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const msg = document.getElementById("loginMsg");
+
+      if (password.length < 6) {
+        msg.textContent = "Password must be at least 6 characters.";
+        return;
+      }
+
+      const name = email.split("@")[0];
+      const displayName = name.charAt(0).toUpperCase() + name.slice(1);
+      localStorage.setItem("shielda-user-name", localStorage.getItem("shielda-user-name") || displayName);
+      localStorage.setItem("shielda-user-email", email);
+      window.location.href = "dashboard.html";
+    });
+  </script>
+</body>
+</html>

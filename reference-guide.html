@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shielda — Searchable Reference Guide</title>
+  <style>
+    :root {
+      --red: #dc2626;
+      --red-dark: #b91c1c;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --white: #ffffff;
+      --bg: #f9fafb;
+      --ink: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.05rem;
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .hero {
+      padding: 2.75rem 0 2rem;
+      background: linear-gradient(180deg, var(--red-soft) 0%, var(--bg) 100%);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.45rem;
+      font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0 0 1.4rem;
+      color: var(--muted);
+      max-width: 640px;
+    }
+
+    .search-panel {
+      background: var(--white);
+      border: 1px solid var(--red-border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      box-shadow: 0 12px 30px rgba(220, 38, 38, 0.06);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      padding: 0.7rem 0.95rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--red);
+      background: var(--white);
+    }
+
+    .btn {
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--red-border);
+      background: var(--white);
+      color: var(--red);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--red-soft);
+    }
+
+    .filters-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin: 1.25rem 0;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+    }
+
+    .result-count {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+      padding-bottom: 3rem;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--red-border);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: var(--red-soft);
+      color: var(--red);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--ink);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+
+    .tip-box {
+      margin-top: auto;
+      padding: 0.65rem 0.8rem;
+      background: var(--bg);
+      border-left: 3px solid var(--red);
+      border-radius: 6px;
+      font-size: 0.84rem;
+    }
+
+    .tip-box strong {
+      color: var(--red);
+    }
+
+    .card-link {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--red);
+      margin-top: 0.15rem;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--white);
+      border: 1px dashed var(--red-border);
+      border-radius: var(--radius);
+      padding: 2.25rem 1.5rem;
+      text-align: center;
+    }
+
+    .empty-state p {
+      margin: 0 0 1rem;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 920px) {
+      .guide-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 620px) {
+      .guide-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .search-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-links {
+        gap: 0.65rem;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="landing.html" aria-label="Shielda home">
+        <img src="shielda-logo.svg" alt="Shielda" height="34" />
+      </a>
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="landing.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="awareness.html">Awareness</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="scenarios.html">Scenarios</a>
+        <a href="progress.html">Progress</a>
+        <a href="reference-guide.html" class="active">Reference</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="badge">Quick Reference</span>
+      <h1>Searchable Security Reference Guide</h1>
+      <p>Look up common cybersecurity terms, warning signs, and practical steps to stay safe online.</p>
+
+      <div class="search-panel">
+        <div class="search-row">
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search terms, threats, or tips (e.g. phishing, MFA, ransomware, Wi-Fi)..."
+            aria-label="Search security reference guide"
+          />
+          <button type="button" class="btn" id="clearBtn">Clear</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="filters-bar">
+      <div class="filter-pills" role="group" aria-label="Filter by category">
+        <button class="filter-btn active" data-cat="all" type="button">All</button>
+        <button class="filter-btn" data-cat="Threats" type="button">Threats</button>
+        <button class="filter-btn" data-cat="Passwords & Auth" type="button">Passwords &amp; Auth</button>
+        <button class="filter-btn" data-cat="Privacy" type="button">Privacy</button>
+        <button class="filter-btn" data-cat="Devices" type="button">Devices</button>
+        <button class="filter-btn" data-cat="Response" type="button">Response</button>
+      </div>
+      <span class="result-count" id="resultCount">Showing 12 entries</span>
+    </div>
+
+    <section class="guide-grid" id="guideGrid" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    <div class="container">&copy; 2026 Shielda — Searchable Security Reference Guide.</div>
+  </footer>
+
+  <script>
+    const entries = [
+      {
+        term: "Phishing",
+        cat: "Threats",
+        summary: "Deceptive emails or messages pretending to be trusted organizations to steal logins or card details.",
+        action: "Check the sender domain and open the official website directly instead of clicking links.",
+        link: { label: "Open Phishing Guide", href: "phishing.html" },
+      },
+      {
+        term: "Smishing & Vishing",
+        cat: "Threats",
+        summary: "Phishing carried out over SMS text messages (smishing) or voice phone calls (vishing).",
+        action: "Never share OTP codes or click unexpected delivery or bank links in texts.",
+        link: { label: "Try Scenarios", href: "scenarios.html" },
+      },
+      {
+        term: "Multi-Factor Authentication (MFA)",
+        cat: "Passwords & Auth",
+        summary: "A second verification step—such as an authenticator app or security key—required beyond your password.",
+        action: "Enable app-based MFA on your primary email, banking, and social accounts first.",
+        link: { label: "Password Module", href: "password-awareness.html" },
+      },
+      {
+        term: "Passphrase",
+        cat: "Passwords & Auth",
+        summary: "A long password made of 4 or more unrelated words, making it easy to remember and hard to crack.",
+        action: "Use a unique 12+ character passphrase for every account and store it in a password manager.",
+        link: { label: "Test Password Strength", href: "password-awareness.html" },
+      },
+      {
+        term: "Ransomware",
+        cat: "Threats",
+        summary: "Malicious software that encrypts or locks your files and demands payment to restore access.",
+        action: "Keep regular offline or encrypted cloud backups and never open unexpected attachments.",
+        link: { label: "Malware Guide", href: "malware-awareness.html" },
+      },
+      {
+        term: "Spyware & Keyloggers",
+        cat: "Devices",
+        summary: "Hidden software that records keystrokes, screen activity, or personal data without consent.",
+        action: "Install apps only from official stores, keep your OS updated, and audit startup apps.",
+        link: { label: "Malware Guide", href: "malware-awareness.html" },
+      },
+      {
+        term: "Identity Theft",
+        cat: "Threats",
+        summary: "Unauthorized use of your personal details, IDs, or financial accounts to commit fraud.",
+        action: "Monitor bank statements, protect personal documents, and enable account alerts.",
+        link: { label: "Identity Theft Section", href: "identity-theft.html" },
+      },
+      {
+        term: "Public Wi-Fi Risks",
+        cat: "Privacy",
+        summary: "Unencrypted open networks at cafés or airports can expose unencrypted traffic to nearby attackers.",
+        action: "Avoid banking on public Wi-Fi; use mobile data or verified HTTPS/VPN connections.",
+        link: { label: "Privacy Learning", href: "privacy-learning.html" },
+      },
+      {
+        term: "App Permissions",
+        cat: "Privacy",
+        summary: "Access rights apps request for your camera, microphone, contacts, files, and location.",
+        action: "Grant only what is strictly needed and revoke unused permissions periodically.",
+        link: { label: "Privacy Learning", href: "privacy-learning.html" },
+      },
+      {
+        term: "Social Engineering",
+        cat: "Threats",
+        summary: "Manipulating people through urgency, fear, or trust to bypass security habits.",
+        action: "Slow down when pressured to act immediately and verify requests via a separate channel.",
+        link: { label: "Online Fraud Guide", href: "fraud-awareness.html" },
+      },
+      {
+        term: "Software Updates & Patching",
+        cat: "Devices",
+        summary: "Security fixes released by vendors to close known vulnerabilities before attackers exploit them.",
+        action: "Turn on automatic updates for your operating system, web browser, and mobile apps.",
+        link: { label: "Awareness Modules", href: "awareness.html" },
+      },
+      {
+        term: "Incident Response Checklist",
+        cat: "Response",
+        summary: "Immediate steps to contain damage after clicking a bad link, sharing an OTP, or spotting fraud.",
+        action: "Disconnect, rotate passwords, enable MFA, contact your bank, and save screenshots.",
+        link: { label: "Fraud Response Steps", href: "fraud-awareness.html" },
+      },
+    ];
+
+    let activeCat = "all";
+    const searchInput = document.getElementById("searchInput");
+    const clearBtn = document.getElementById("clearBtn");
+    const guideGrid = document.getElementById("guideGrid");
+    const resultCount = document.getElementById("resultCount");
+
+    function renderGuide() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = entries.filter((item) => {
+        const matchesCat = activeCat === "all" || item.cat === activeCat;
+        const matchesQuery =
+          !q ||
+          item.term.toLowerCase().includes(q) ||
+          item.cat.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q) ||
+          item.action.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      resultCount.textContent = `Showing ${filtered.length} of ${entries.length} entries`;
+
+      if (!filtered.length) {
+        guideGrid.innerHTML = `
+          <div class="empty-state">
+            <p>No reference entries matched "<strong>${searchInput.value.replace(/</g, "&lt;")}</strong>".</p>
+            <button type="button" class="btn" id="resetSearchBtn">Reset Search &amp; Filters</button>
+          </div>`;
+        document.getElementById("resetSearchBtn").addEventListener("click", () => {
+          searchInput.value = "";
+          activeCat = "all";
+          document.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b.dataset.cat === "all"));
+          renderGuide();
+        });
+        return;
+      }
+
+      guideGrid.innerHTML = filtered
+        .map(
+          (item) => `
+        <article class="card">
+          <div class="card-top">
+            <span class="tag">${item.cat}</span>
+          </div>
+          <h2>${item.term}</h2>
+          <p>${item.summary}</p>
+          <div class="tip-box"><strong>Quick Action:</strong> ${item.action}</div>
+          <a class="card-link" href="${item.link.href}">${item.link.label} &rarr;</a>
+        </article>`
+        )
+        .join("");
+    }
+
+    searchInput.addEventListener("input", renderGuide);
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchInput.focus();
+      renderGuide();
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        renderGuide();
+      });
+    });
+
+    renderGuide();
+  </script>
+</body>
+</html>

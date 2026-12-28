@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shielda — Official Reporting Resources</title>
+  <style>
+    :root {
+      --red: #dc2626;
+      --red-dark: #b91c1c;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --white: #ffffff;
+      --bg: #f9fafb;
+      --ink: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --ok: #15803d;
+      --radius: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 0.88rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .hero {
+      padding: 2.75rem 0 2rem;
+      background: linear-gradient(180deg, var(--red-soft) 0%, var(--bg) 100%);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.45rem;
+      font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 650px;
+    }
+
+    section {
+      padding: 1.6rem 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    h2.sec-title {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.36rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .card.highlight {
+      border-color: var(--red-border);
+    }
+
+    .region-tag {
+      align-self: flex-start;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: var(--red-soft);
+      color: var(--red);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .portal-url {
+      font-size: 0.82rem;
+      color: var(--red);
+      font-weight: 700;
+      word-break: break-all;
+    }
+
+    .portal-url:hover {
+      text-decoration: underline;
+    }
+
+    .check-list {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .check-list label {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 0.8rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .steps-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 0;
+      margin-top: 1rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 920px) {
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 0.55rem;
+        font-size: 0.76rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="landing.html" aria-label="Shielda home">
+        <img src="shielda-logo.svg" alt="Shielda" height="34" />
+      </a>
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="landing.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="awareness.html">Awareness</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="progress.html">Progress</a>
+        <a href="reference-guide.html">Reference</a>
+        <a href="reporting-resources.html" class="active">Reporting</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="container">
+      <span class="badge">Help &amp; Escalation</span>
+      <h1>Official Reporting Resources</h1>
+      <p>Use verified government portals, financial institutions, and platform safety tools to report cybercrime, fraud, phishing, and online abuse.</p>
+    </div>
+  </div>
+
+  <main class="container">
+    <section>
+      <div class="section-head">
+        <h2 class="sec-title">Official Reporting Portals</h2>
+        <div class="filter-pills" role="group" aria-label="Filter portals by region">
+          <button class="filter-btn active" data-region="all" type="button">All</button>
+          <button class="filter-btn" data-region="India" type="button">India</button>
+          <button class="filter-btn" data-region="United States" type="button">United States</button>
+          <button class="filter-btn" data-region="United Kingdom" type="button">United Kingdom</button>
+          <button class="filter-btn" data-region="Global" type="button">Global</button>
+        </div>
+      </div>
+
+      <div class="grid-3" id="portalsGrid"></div>
+    </section>
+
+    <section>
+      <div class="two-col">
+        <div class="card highlight">
+          <h2 class="sec-title" style="margin-bottom:0.5rem;">Evidence Preparation Checklist</h2>
+          <p style="margin:0 0 0.65rem;flex:0;">Gather these details before submitting an official report:</p>
+          <div class="check-list" id="prepList">
+            <label><input type="checkbox" data-key="r1" /> Screenshots of messages, profiles, or suspicious websites</label>
+            <label><input type="checkbox" data-key="r2" /> Exact URLs, email addresses, or phone numbers involved</label>
+            <label><input type="checkbox" data-key="r3" /> Transaction IDs, bank reference numbers, and amounts</label>
+            <label><input type="checkbox" data-key="r4" /> Dates and timestamps of each incident</label>
+          </div>
+          <span id="prepStatus" style="font-size:0.85rem;font-weight:600;color:var(--muted);margin-top:0.4rem;">0 of 4 items ready</span>
+        </div>
+
+        <div class="card">
+          <h2 class="sec-title" style="margin-bottom:0.5rem;">Immediate First Steps</h2>
+          <ol class="steps-list">
+            <li><strong>Contact your bank</strong> using the official number on the back of your card to freeze compromised cards or accounts.</li>
+            <li><strong>Secure your primary email</strong> by changing its password and enabling Multi-Factor Authentication (MFA).</li>
+            <li><strong>Report within the app or platform</strong> where impersonation, harassment, or scam messages occurred.</li>
+            <li><strong>Always verify URLs</strong> before entering personal details into any reporting form.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">&copy; 2026 Shielda — Always verify official government and bank websites before submitting sensitive details.</div>
+  </footer>
+
+  <script>
+    const portals = [
+      {
+        region: "India",
+        name: "National Cyber Crime Reporting Portal",
+        desc: "Official Government of India portal to report financial fraud, social media abuse, and cybercrime (Helpline: 1930).",
+        url: "https://cybercrime.gov.in/",
+        label: "cybercrime.gov.in",
+      },
+      {
+        region: "India",
+        name: "CERT-In (Indian Computer Emergency Response Team)",
+        desc: "Report cybersecurity incidents, vulnerabilities, and malware threats in India.",
+        url: "https://www.cert-in.org.in/",
+        label: "cert-in.org.in",
+      },
+      {
+        region: "United States",
+        name: "FBI Internet Crime Complaint Center (IC3)",
+        desc: "File complaints for internet-facilitated criminal activity, scams, and cyber intrusions.",
+        url: "https://www.ic3.gov/",
+        label: "ic3.gov",
+      },
+      {
+        region: "United States",
+        name: "FTC ReportFraud & IdentityTheft",
+        desc: "Report scams, fraud, and bad business practices—or build an identity theft recovery plan.",
+        url: "https://reportfraud.ftc.gov/",
+        label: "reportfraud.ftc.gov",
+      },
+      {
+        region: "United Kingdom",
+        name: "Action Fraud",
+        desc: "The UK's national reporting center for fraud and cybercrime.",
+        url: "https://www.actionfraud.police.uk/",
+        label: "actionfraud.police.uk",
+      },
+      {
+        region: "Global",
+        name: "APWG Phishing Report",
+        desc: "Submit suspected phishing emails and malicious URLs to help track and block active campaigns.",
+        url: "https://apwg.org/reportphishing/",
+        label: "apwg.org/reportphishing",
+      },
+    ];
+
+    let activeRegion = "all";
+    const portalsGrid = document.getElementById("portalsGrid");
+
+    function renderPortals() {
+      const list = portals.filter((p) => activeRegion === "all" || p.region === activeRegion);
+      portalsGrid.innerHTML = list
+        .map(
+          (p) => `
+        <article class="card">
+          <span class="region-tag">${p.region}</span>
+          <h3>${p.name}</h3>
+          <p>${p.desc}</p>
+          <a class="portal-url" href="${p.url}" target="_blank" rel="noopener noreferrer">${p.label} &rarr;</a>
+        </article>`
+        )
+        .join("");
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeRegion = btn.dataset.region;
+        renderPortals();
+      });
+    });
+
+    const prepKey = "shielda-report-prep";
+    const saved = new Set(JSON.parse(localStorage.getItem(prepKey) || "[]"));
+    const checkboxes = document.querySelectorAll("#prepList input[type='checkbox']");
+    const prepStatus = document.getElementById("prepStatus");
+
+    function updatePrep() {
+      const done = document.querySelectorAll("#prepList input:checked").length;
+      prepStatus.textContent = `${done} of ${checkboxes.length} items ready`;
+      prepStatus.style.color = done === checkboxes.length ? "var(--ok)" : "var(--muted)";
+    }
+
+    checkboxes.forEach((cb) => {
+      if (saved.has(cb.dataset.key)) cb.checked = true;
+      cb.addEventListener("change", () => {
+        if (cb.checked) saved.add(cb.dataset.key);
+        else saved.delete(cb.dataset.key);
+        localStorage.setItem(prepKey, JSON.stringify([...saved]));
+        updatePrep();
+      });
+    });
+
+    renderPortals();
+    updatePrep();
+  </script>
+</body>
+</html>

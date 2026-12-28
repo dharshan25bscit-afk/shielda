@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shielda — Awareness &amp; Learning</title>
+  <style>
+    :root {
+      --red: #dc2626;
+      --red-dark: #b91c1c;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --white: #ffffff;
+      --bg: #f9fafb;
+      --ink: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --radius: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Nav */
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3rem 0 2rem;
+      background: linear-gradient(180deg, var(--red-soft) 0%, var(--bg) 100%);
+    }
+
+    .hero h1 {
+      margin: 0 0 0.45rem;
+      font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0 0 1.4rem;
+      color: var(--muted);
+      max-width: 600px;
+    }
+
+    .progress-card {
+      background: var(--white);
+      border: 1px solid var(--red-border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-meta {
+      min-width: 180px;
+    }
+
+    .progress-meta strong {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .progress-meta span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 200px;
+      height: 10px;
+      background: var(--red-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--red);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 1.5rem 0 1.25rem;
+    }
+
+    .filter-btn {
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+    }
+
+    /* Cards */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .module-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .module-card.done {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+
+    .module-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .duration {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .module-card h2 {
+      margin: 0;
+      font-size: 1.08rem;
+    }
+
+    .module-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      flex: 1;
+    }
+
+    .btn {
+      padding: 0.55rem 0.95rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--red-border);
+      background: var(--white);
+      color: var(--red);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--red-soft);
+    }
+
+    .btn-red {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+    }
+
+    .btn-red:hover {
+      background: var(--red-dark);
+    }
+
+    .module-card.done .btn {
+      background: var(--ok-bg);
+      border-color: #86efac;
+      color: var(--ok);
+    }
+
+    /* Quiz */
+    .quiz-card {
+      background: var(--white);
+      border: 1px solid var(--red-border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin-bottom: 3rem;
+    }
+
+    .quiz-card h2 {
+      margin: 0 0 0.3rem;
+      font-size: 1.35rem;
+    }
+
+    .quiz-sub {
+      margin: 0 0 1.25rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .quiz-q {
+      padding: 0.95rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .quiz-q p {
+      margin: 0 0 0.55rem;
+      font-weight: 600;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .quiz-options label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .quiz-result {
+      margin-top: 1rem;
+      font-weight: 700;
+      color: var(--red);
+      min-height: 1.3em;
+    }
+
+    @media (max-width: 900px) {
+      .modules-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 620px) {
+      .modules-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 0.85rem;
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="landing.html" aria-label="Shielda home">
+        <img src="shielda-logo.svg" alt="Shielda" height="34" />
+      </a>
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="landing.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="awareness.html" class="active">Awareness</a>
+        <a href="login.html">Sign In</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Security Awareness &amp; Learning</h1>
+      <p>Short, practical lessons to help you spot threats, protect accounts, and browse safely every day.</p>
+
+      <div class="progress-card">
+        <div class="progress-meta">
+          <strong id="progressLabel">0 of 6 completed</strong>
+          <span>Saved in your browser</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="filters" role="group" aria-label="Filter modules">
+      <button class="filter-btn active" data-cat="all" type="button">All</button>
+      <button class="filter-btn" data-cat="Phishing" type="button">Phishing</button>
+      <button class="filter-btn" data-cat="Passwords" type="button">Passwords</button>
+      <button class="filter-btn" data-cat="Privacy" type="button">Privacy</button>
+      <button class="filter-btn" data-cat="Devices" type="button">Devices</button>
+    </div>
+
+    <div class="modules-grid" id="modulesGrid"></div>
+
+    <section class="quiz-card">
+      <h2>Quick Safety Quiz</h2>
+      <p class="quiz-sub">Test your instincts with three quick questions.</p>
+      <form id="quizForm">
+        <div class="quiz-q">
+          <p>1. An email urges you to click a link right now or lose your account. What should you do?</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q1" value="a" required /> Click the link and sign in quickly</label>
+            <label><input type="radio" name="q1" value="b" /> Navigate directly to the official site or verify the sender</label>
+          </div>
+        </div>
+        <div class="quiz-q">
+          <p>2. Which password habit is safest?</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q2" value="a" required /> Unique long passphrases stored in a password manager</label>
+            <label><input type="radio" name="q2" value="b" /> Reusing one strong password everywhere</label>
+          </div>
+        </div>
+        <div class="quiz-q">
+          <p>3. What adds an extra layer of protection if your password leaks?</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q3" value="a" required /> Multi-factor authentication (MFA)</label>
+            <label><input type="radio" name="q3" value="b" /> Clearing browser cookies once a year</label>
+          </div>
+        </div>
+        <div style="margin-top:1rem;">
+          <button type="submit" class="btn btn-red">Check Score</button>
+        </div>
+        <div class="quiz-result" id="quizResult" role="status"></div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const modules = [
+      { id: "m1", cat: "Phishing", duration: "3 min", title: "Spotting Phishing Emails", desc: "Check sender domains, watch for artificial urgency, and hover over links before clicking." },
+      { id: "m2", cat: "Passwords", duration: "4 min", title: "Strong Passphrases & Managers", desc: "Combine unrelated words for length and never reuse the same password across sites." },
+      { id: "m3", cat: "Passwords", duration: "2 min", title: "Why MFA Matters", desc: "Enable authenticator apps or security keys on email, banking, and work accounts." },
+      { id: "m4", cat: "Privacy", duration: "3 min", title: "Safe Public Wi-Fi Habits", desc: "Avoid sensitive logins on untrusted networks and prefer encrypted HTTPS or VPN connections." },
+      { id: "m5", cat: "Devices", duration: "3 min", title: "Keep Software Updated", desc: "Automatic OS and browser updates patch known security bugs before attackers exploit them." },
+      { id: "m6", cat: "Privacy", duration: "2 min", title: "Review App Permissions", desc: "Periodically revoke camera, microphone, and location access for apps that do not need it." },
+    ];
+
+    let completed = new Set(JSON.parse(localStorage.getItem("shielda-awareness-done") || "[]"));
+    let activeCat = "all";
+
+    function updateProgress() {
+      const done = completed.size;
+      document.getElementById("progressLabel").textContent = `${done} of ${modules.length} completed`;
+      document.getElementById("progressFill").style.width = `${(done / modules.length) * 100}%`;
+    }
+
+    function renderModules() {
+      const grid = document.getElementById("modulesGrid");
+      const list = modules.filter((m) => activeCat === "all" || m.cat === activeCat);
+      grid.innerHTML = list
+        .map((m) => {
+          const isDone = completed.has(m.id);
+          return `
+        <article class="module-card ${isDone ? "done" : ""}">
+          <div class="module-top">
+            <span class="tag">${m.cat}</span>
+            <span class="duration">${m.duration}</span>
+          </div>
+          <h2>${m.title}</h2>
+          <p>${m.desc}</p>
+          <button class="btn" data-id="${m.id}" type="button">
+            ${isDone ? "Completed ✓" : "Mark as Complete"}
+          </button>
+        </article>`;
+        })
+        .join("");
+
+      grid.querySelectorAll("button[data-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          if (completed.has(id)) completed.delete(id);
+          else completed.add(id);
+          localStorage.setItem("shielda-awareness-done", JSON.stringify([...completed]));
+          renderModules();
+          updateProgress();
+        });
+      });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        renderModules();
+      });
+    });
+
+    document.getElementById("quizForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const answers = { q1: "b", q2: "a", q3: "a" };
+      let score = 0;
+      Object.entries(answers).forEach(([name, correct]) => {
+        const picked = document.querySelector(`input[name="${name}"]:checked`);
+        if (picked && picked.value === correct) score++;
+      });
+      const res = document.getElementById("quizResult");
+      res.style.color = score === 3 ? "var(--ok)" : "var(--red)";
+      res.textContent = `You scored ${score} / 3${score === 3 ? " — great security instincts!" : " — review the modules above and try again."}`;
+    });
+
+    renderModules();
+    updateProgress();
+  </script>
+</body>
+</html>

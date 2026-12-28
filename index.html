@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shielda — Cybersecurity &amp; Privacy Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Shielda</span>
+          <span class="brand-tag">Privacy Suite</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-view="overview" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-view="firewall" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Network &amp; Firewall</span>
+        </button>
+        <button class="nav-item" data-view="alerts" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Threat Alerts</span>
+          <span class="nav-badge" id="alertBadge">4</span>
+        </button>
+        <button class="nav-item" data-view="vault" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Privacy Vault</span>
+        </button>
+        <button class="nav-item" data-view="devices" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span>Devices</span>
+        </button>
+        <button class="nav-item" data-view="settings" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill">
+          <span class="dot pulse" id="globalStatusDot"></span>
+          <span id="globalStatusText">System Protected</span>
+        </div>
+        <p class="demo-note">Simulated local dashboard</p>
+      </div>
+    </aside>
+
+    <!-- Main area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="menuToggle" type="button" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Security Overview</h1>
+            <p class="page-subtitle" id="pageSubtitle">Real-time monitoring across your devices and network</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="btn btn-primary" id="quickScanBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+            <span>Quick Scan</span>
+          </button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
+            <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Live scan banner -->
+      <div class="scan-banner hidden" id="scanBanner" role="status" aria-live="polite">
+        <div class="scan-banner-head">
+          <span id="scanStatusText">Scanning system modules...</span>
+          <span id="scanPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="scanProgress"></div>
+        </div>
+      </div>
+
+      <main class="content">
+        <!-- OVERVIEW VIEW -->
+        <section class="view active" id="view-overview">
+          <div class="grid-hero">
+            <div class="card score-card">
+              <div class="score-ring-wrap">
+                <svg class="score-ring" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="ring-bg" cx="60" cy="60" r="52" />
+                  <circle class="ring-fg" id="scoreRingCircle" cx="60" cy="60" r="52" />
+                </svg>
+                <div class="score-value">
+                  <strong id="scoreNumber">92</strong>
+                  <span>/ 100</span>
+                </div>
+              </div>
+              <div class="score-meta">
+                <h2>Security Score</h2>
+                <p id="scoreCaption">Strong protection. All core shields are active.</p>
+                <div class="score-tags">
+                  <span class="badge badge-ok" id="lastScanLabel">Last scan: Just now</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="card kpi-card">
+                <span class="kpi-label">Threats Blocked</span>
+                <strong class="kpi-value" id="kpiThreats">1,284</strong>
+                <span class="kpi-trend positive">+12% this week</span>
+              </div>
+              <div class="card kpi-card">
+                <span class="kpi-label">Trackers Stopped</span>
+                <strong class="kpi-value" id="kpiTrackers">4,920</strong>
+                <span class="kpi-trend positive">Zero leaks detected</span>
+              </div>
+              <div class="card kpi-card">
+                <span class="kpi-label">Protected Devices</span>
+                <strong class="kpi-value" id="kpiDevices">4 / 4</strong>
+                <span class="kpi-trend neutral">All endpoints online</span>
+              </div>
+              <div class="card kpi-card">
+                <span class="kpi-label">Active Shields</span>
+                <strong class="kpi-value" id="kpiShields">5 / 5</strong>
+                <span class="kpi-trend positive">Optimal coverage</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-two">
+            <div class="card chart-card">
+              <div class="card-header">
+                <h3>Blocked Traffic (Last 7 Days)</h3>
+                <span class="muted">Threats &amp; trackers</span>
+              </div>
+              <div class="canvas-wrap">
+                <canvas id="trafficChart" aria-label="Bar and line chart of blocked traffic over 7 days"></canvas>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Core Protection</h3>
+                <span class="muted">Toggle modules</span>
+              </div>
+              <div class="toggle-list" id="protectionToggles"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Recent Activity</h3>
+              <button class="link-btn" data-jump="alerts" type="button">View all alerts</button>
+            </div>
+            <div class="activity-list" id="activityList"></div>
+          </div>
+        </section>
+
+        <!-- FIREWALL VIEW -->
+        <section class="view" id="view-firewall">
+          <div class="card">
+            <div class="card-header wrap">
+              <div>
+                <h3>Firewall Rules</h3>
+                <p class="muted">Control inbound and outbound traffic policies</p>
+              </div>
+              <input type="search" class="search-input" id="firewallSearch" placeholder="Search rules or ports..." aria-label="Search firewall rules" />
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Rule Name</th>
+                    <th>Direction</th>
+                    <th>Port / Protocol</th>
+                    <th>Action</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="firewallTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ALERTS VIEW -->
+        <section class="view" id="view-alerts">
+          <div class="card">
+            <div class="card-header wrap">
+              <div>
+                <h3>Threat Alerts</h3>
+                <p class="muted">Review and resolve flagged security events</p>
+              </div>
+              <div class="filter-group" role="group" aria-label="Filter alerts by severity">
+                <button class="filter-btn active" data-severity="all" type="button">All</button>
+                <button class="filter-btn" data-severity="critical" type="button">Critical</button>
+                <button class="filter-btn" data-severity="warning" type="button">Warning</button>
+                <button class="filter-btn" data-severity="info" type="button">Info</button>
+              </div>
+            </div>
+            <div class="alerts-list" id="alertsList"></div>
+          </div>
+        </section>
+
+        <!-- VAULT VIEW -->
+        <section class="view" id="view-vault">
+          <div class="grid-two">
+            <div class="card">
+              <div class="card-header">
+                <h3>Password Strength Checker</h3>
+                <span class="muted">Runs locally in browser</span>
+              </div>
+              <label class="field-label" for="passwordInput">Test a password</label>
+              <div class="input-row">
+                <input type="password" id="passwordInput" class="text-input" placeholder="Enter a password to evaluate..." autocomplete="off" />
+                <button class="btn btn-secondary" id="togglePwdVisibility" type="button">Show</button>
+              </div>
+              <div class="strength-bar">
+                <div class="strength-fill" id="strengthFill"></div>
+              </div>
+              <div class="strength-meta">
+                <strong id="strengthLabel">Enter a password</strong>
+                <span id="strengthScore" class="muted">0 / 4</span>
+              </div>
+              <ul class="checklist" id="pwdChecklist">
+                <li data-rule="length">At least 12 characters</li>
+                <li data-rule="upper">Uppercase letter (A-Z)</li>
+                <li data-rule="number">Number (0-9)</li>
+                <li data-rule="symbol">Special symbol (!@#$...)</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Data Exposure Check</h3>
+                <span class="muted">Simulated check</span>
+              </div>
+              <p class="muted mb">Check whether an email address appears in mock breach records.</p>
+              <form id="breachForm" class="input-row">
+                <input type="email" id="breachEmail" class="text-input" placeholder="name@example.com" required />
+                <button class="btn btn-primary" type="submit">Check</button>
+              </form>
+              <div class="breach-result hidden" id="breachResult" role="status"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DEVICES VIEW -->
+        <section class="view" id="view-devices">
+          <div class="devices-grid" id="devicesGrid"></div>
+        </section>
+
+        <!-- SETTINGS VIEW -->
+        <section class="view" id="view-settings">
+          <div class="card settings-card">
+            <div class="card-header">
+              <h3>Preferences</h3>
+              <span class="muted">Saved automatically in your browser</span>
+            </div>
+            <div class="toggle-list">
+              <div class="toggle-row">
+                <div>
+                  <strong>Dark Theme</strong>
+                  <p class="muted">Use the low-glare security interface</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="settingsDarkToggle" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <strong>Automatic Daily Scans</strong>
+                  <p class="muted">Run a background integrity check every 24 hours</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="settingsAutoScan" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <strong>Desktop Threat Notifications</strong>
+                  <p class="muted">Highlight critical alerts immediately</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="settingsNotify" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

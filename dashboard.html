@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shielda — User Dashboard</title>
+  <style>
+    :root {
+      --red: #dc2626;
+      --red-dark: #b91c1c;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --white: #ffffff;
+      --bg: #f9fafb;
+      --ink: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --ok: #16a34a;
+      --radius: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 245px;
+      background: var(--white);
+      border-right: 1px solid var(--border);
+      padding: 1.25rem 1rem;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 40;
+      transition: transform 0.25s ease;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      padding: 0.25rem 0.5rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1rem;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      flex: 1;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.65rem 0.85rem;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+      font-weight: 500;
+    }
+
+    .nav-btn:hover {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .nav-btn.active {
+      background: var(--red-soft);
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .sidebar-foot {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 30;
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      cursor: pointer;
+      font-size: 1.15rem;
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--red);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .content {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .view {
+      display: none;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      display: block;
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0.15rem 0;
+    }
+
+    .kpi-value.red {
+      color: var(--red);
+    }
+
+    .kpi-note {
+      font-size: 0.8rem;
+      color: var(--ok);
+      font-weight: 600;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .btn {
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .btn-red:hover {
+      background: var(--red-dark);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--red);
+      border-color: var(--red-border);
+    }
+
+    .btn-outline:hover {
+      background: var(--red-soft);
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .status-msg {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--red);
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+    }
+
+    .list-item strong {
+      display: block;
+      font-size: 0.93rem;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .badge {
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .badge.ok {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 0.9rem;
+      max-width: 480px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 0.6rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--red);
+    }
+
+    @media (max-width: 1024px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        transform: translateX(-100%);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .backdrop.show {
+        display: block;
+      }
+
+      .menu-btn {
+        display: grid;
+        place-items: center;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .user-chip span {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <div class="backdrop" id="backdrop"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="User dashboard navigation">
+      <a href="landing.html" class="brand" aria-label="Shielda home">
+        <img src="shielda-logo.svg" alt="Shielda" height="34" />
+      </a>
+      <nav class="nav">
+        <button class="nav-btn active" data-view="overview" type="button">Overview</button>
+        <button class="nav-btn" data-view="devices" type="button">My Devices</button>
+        <button class="nav-btn" data-view="activity" type="button">Activity Log</button>
+        <button class="nav-btn" data-view="profile" type="button">Profile</button>
+      </nav>
+      <div class="sidebar-foot">
+        <a href="landing.html" style="color:var(--red);font-weight:600;">&larr; Back to Landing Page</a>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">&#9776;</button>
+          <h1 id="pageTitle">User Dashboard</h1>
+        </div>
+        <div class="user-chip">
+          <div class="avatar" id="userAvatar">D</div>
+          <span id="userNameTop">Dharshan</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Overview -->
+        <section class="view active" id="view-overview">
+          <div class="kpi-grid">
+            <div class="card">
+              <span class="kpi-label">Security Score</span>
+              <strong class="kpi-value red">94%</strong>
+              <span class="kpi-note">Protected</span>
+            </div>
+            <div class="card">
+              <span class="kpi-label">Active Devices</span>
+              <strong class="kpi-value" id="kpiActiveDevices">3 / 3</strong>
+              <span class="kpi-note">All online</span>
+            </div>
+            <div class="card">
+              <span class="kpi-label">Blocked Today</span>
+              <strong class="kpi-value">48</strong>
+              <span class="kpi-note">Zero incidents</span>
+            </div>
+            <div class="card">
+              <span class="kpi-label">Current Plan</span>
+              <strong class="kpi-value">Pro</strong>
+              <span class="kpi-note">Active</span>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="card">
+              <div class="card-head">
+                <h2>Quick Actions</h2>
+              </div>
+              <div class="actions-row">
+                <button class="btn btn-red" id="scanBtn" type="button">Run Quick Scan</button>
+                <button class="btn btn-outline" id="lockBtn" type="button">Lock All Devices</button>
+                <button class="btn btn-outline" id="reportBtn" type="button">Export Summary</button>
+              </div>
+              <div class="status-msg" id="actionMsg" role="status"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2>Recent Activity</h2>
+              </div>
+              <div class="list" id="overviewActivity"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Devices -->
+        <section class="view" id="view-devices">
+          <div class="card">
+            <div class="card-head">
+              <h2>My Devices</h2>
+              <span class="muted">Toggle protection per device</span>
+            </div>
+            <div class="list" id="devicesList"></div>
+          </div>
+        </section>
+
+        <!-- Activity -->
+        <section class="view" id="view-activity">
+          <div class="card">
+            <div class="card-head">
+              <h2>Account Activity Log</h2>
+            </div>
+            <div class="list" id="fullActivity"></div>
+          </div>
+        </section>
+
+        <!-- Profile -->
+        <section class="view" id="view-profile">
+          <div class="card">
+            <div class="card-head">
+              <h2>Profile Settings</h2>
+            </div>
+            <form class="form-grid" id="profileForm">
+              <div class="field">
+                <label for="profileName">Display Name</label>
+                <input type="text" id="profileName" value="Dharshan" required />
+              </div>
+              <div class="field">
+                <label for="profileEmail">Email Address</label>
+                <input type="email" id="profileEmail" value="user@shielda.local" required />
+              </div>
+              <div>
+                <button class="btn btn-red" type="submit">Save Changes</button>
+              </div>
+              <div class="status-msg" id="profileMsg" role="status"></div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const devices = [
+      { id: 1, name: "Work Laptop", os: "Windows 11", protected: true },
+      { id: 2, name: "Personal Phone", os: "Android 16", protected: true },
+      { id: 3, name: "Home Tablet", os: "iPadOS", protected: true },
+    ];
+
+    const activity = [
+      { title: "Quick scan completed", meta: "Today, 09:42 AM", status: "Clean", ok: true },
+      { title: "Suspicious tracker blocked", meta: "Today, 08:15 AM", status: "Blocked", ok: false },
+      { title: "Firewall rules updated", meta: "Yesterday, 07:30 PM", status: "Updated", ok: true },
+      { title: "New sign-in verified", meta: "Yesterday, 02:11 PM", status: "Verified", ok: true },
+    ];
+
+    const sidebar = document.getElementById("sidebar");
+    const backdrop = document.getElementById("backdrop");
+    document.getElementById("menuBtn").addEventListener("click", () => {
+      sidebar.classList.toggle("open");
+      backdrop.classList.toggle("show");
+    });
+    backdrop.addEventListener("click", () => {
+      sidebar.classList.remove("open");
+      backdrop.classList.remove("show");
+    });
+
+    const titles = {
+      overview: "User Dashboard",
+      devices: "My Devices",
+      activity: "Activity Log",
+      profile: "Profile Settings",
+    };
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const view = btn.dataset.view;
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === `view-${view}`));
+        document.getElementById("pageTitle").textContent = titles[view];
+        sidebar.classList.remove("open");
+        backdrop.classList.remove("show");
+      });
+    });
+
+    function renderDevices() {
+      const protectedCount = devices.filter((d) => d.protected).length;
+      document.getElementById("kpiActiveDevices").textContent = `${protectedCount} / ${devices.length}`;
+      const el = document.getElementById("devicesList");
+      el.innerHTML = devices
+        .map(
+          (d) => `
+        <div class="list-item">
+          <div>
+            <strong>${d.name}</strong>
+            <span class="muted">${d.os}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.65rem;">
+            <span class="badge ${d.protected ? "ok" : ""}">${d.protected ? "Protected" : "Paused"}</span>
+            <button class="btn btn-outline" data-dev="${d.id}" type="button">${d.protected ? "Pause" : "Enable"}</button>
+          </div>
+        </div>`
+        )
+        .join("");
+      el.querySelectorAll("button[data-dev]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const dev = devices.find((d) => d.id === Number(btn.dataset.dev));
+          if (dev) dev.protected = !dev.protected;
+          renderDevices();
+        });
+      });
+    }
+
+    function renderActivity() {
+      const markup = activity
+        .map(
+          (a) => `
+        <div class="list-item">
+          <div>
+            <strong>${a.title}</strong>
+            <span class="muted">${a.meta}</span>
+          </div>
+          <span class="badge ${a.ok ? "ok" : ""}">${a.status}</span>
+        </div>`
+        )
+        .join("");
+      document.getElementById("overviewActivity").innerHTML = activity
+        .slice(0, 3)
+        .map(
+          (a) => `
+        <div class="list-item">
+          <div>
+            <strong>${a.title}</strong>
+            <span class="muted">${a.meta}</span>
+          </div>
+          <span class="badge ${a.ok ? "ok" : ""}">${a.status}</span>
+        </div>`
+        )
+        .join("");
+      document.getElementById("fullActivity").innerHTML = markup;
+    }
+
+    const actionMsg = document.getElementById("actionMsg");
+    document.getElementById("scanBtn").addEventListener("click", () => {
+      actionMsg.textContent = "Quick scan complete — no new threats found.";
+    });
+    document.getElementById("lockBtn").addEventListener("click", () => {
+      actionMsg.textContent = "All connected devices have been locked (simulated).";
+    });
+    document.getElementById("reportBtn").addEventListener("click", () => {
+      actionMsg.textContent = "Summary report prepared for download (simulated).";
+    });
+
+    const savedName = localStorage.getItem("shielda-user-name");
+    const savedEmail = localStorage.getItem("shielda-user-email");
+    if (savedName) {
+      document.getElementById("profileName").value = savedName;
+      document.getElementById("userNameTop").textContent = savedName;
+      document.getElementById("userAvatar").textContent = savedName.charAt(0).toUpperCase();
+    }
+    if (savedEmail) {
+      document.getElementById("profileEmail").value = savedEmail;
+    }
+
+    document.getElementById("profileForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("profileName").value.trim();
+      const email = document.getElementById("profileEmail").value.trim();
+      localStorage.setItem("shielda-user-name", name);
+      localStorage.setItem("shielda-user-email", email);
+      document.getElementById("userNameTop").textContent = name;
+      document.getElementById("userAvatar").textContent = name.charAt(0).toUpperCase();
+      document.getElementById("profileMsg").textContent = "Profile saved!";
+    });
+
+    renderDevices();
+    renderActivity();
+  </script>
+</body>
+</html>

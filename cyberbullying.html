@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shielda — Cyberbullying Awareness</title>
+  <style>
+    :root {
+      --red: #dc2626;
+      --red-dark: #b91c1c;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --white: #ffffff;
+      --bg: #f9fafb;
+      --ink: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --ok: #15803d;
+      --radius: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 0.84rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .hero {
+      padding: 3rem 0 2rem;
+      background: linear-gradient(180deg, var(--red-soft) 0%, var(--bg) 100%);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 620px;
+    }
+
+    section {
+      padding: 1.75rem 0;
+    }
+
+    h2.sec-title {
+      margin: 0 0 1rem;
+      font-size: 1.35rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.3rem;
+    }
+
+    .card.highlight {
+      border-color: var(--red-border);
+    }
+
+    .card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+      color: var(--red);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: 0.5rem;
+      font-size: 0.92rem;
+    }
+
+    .check-list {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .check-list label {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 0.8rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 0;
+      margin-top: 1.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 900px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 0.45rem;
+        font-size: 0.72rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="landing.html" aria-label="Shielda home">
+        <img src="shielda-logo.svg" alt="Shielda" height="34" />
+      </a>
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="landing.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="awareness.html">Awareness</a>
+        <a href="phishing.html">Phishing</a>
+        <a href="password-awareness.html">Passwords</a>
+        <a href="fraud-awareness.html">Fraud</a>
+        <a href="social-media-awareness.html">Social</a>
+        <a href="malware-awareness.html">Malware</a>
+        <a href="identity-theft.html">Identity</a>
+        <a href="privacy-learning.html">Privacy</a>
+        <a href="cyberbullying.html" class="active">Safety</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="container">
+      <span class="badge">Awareness Module</span>
+      <h1>Cyberbullying Awareness</h1>
+      <p>Recognize online harassment, support yourself or others safely, and use platform tools to block and report abuse.</p>
+    </div>
+  </div>
+
+  <main class="container">
+    <section>
+      <h2 class="sec-title">Common Forms of Cyberbullying</h2>
+      <div class="grid-4">
+        <div class="card">
+          <h3>Harassment</h3>
+          <p>Repeated hurtful messages, threats, or targeted comments across chats and social feeds.</p>
+        </div>
+        <div class="card">
+          <h3>Impersonation</h3>
+          <p>Creating fake accounts to spread rumors or embarrass someone in their name.</p>
+        </div>
+        <div class="card">
+          <h3>Exclusion</h3>
+          <p>Deliberately isolating someone from group chats, games, or online communities.</p>
+        </div>
+        <div class="card">
+          <h3>Doxxing</h3>
+          <p>Sharing private information like addresses, phone numbers, or photos without consent.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="two-col">
+        <div class="card highlight">
+          <h2 class="sec-title" style="margin-bottom:0.65rem;">If You Experience Cyberbullying</h2>
+          <ol class="list">
+            <li><strong>Do not engage</strong> or reply to hostile messages.</li>
+            <li><strong>Save evidence</strong> by taking screenshots with dates and usernames.</li>
+            <li><strong>Block &amp; report</strong> the account using the platform's safety tools.</li>
+            <li><strong>Reach out</strong> to a trusted friend, family member, or counselor.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h2 class="sec-title" style="margin-bottom:0.65rem;">Be a Positive Upstander</h2>
+          <div class="check-list" id="upstanderList">
+            <label><input type="checkbox" data-key="c1" /> Never share or forward hurtful posts or rumors.</label>
+            <label><input type="checkbox" data-key="c2" /> Check in privately with someone being targeted.</label>
+            <label><input type="checkbox" data-key="c3" /> Report abusive content when you see it.</label>
+            <label><input type="checkbox" data-key="c4" /> Keep group chats respectful and inclusive.</label>
+          </div>
+          <p id="upStatus" style="margin:0.75rem 0 0;font-size:0.86rem;font-weight:600;color:var(--muted);">0 of 4 actions checked</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">&copy; 2026 Shielda — Cyberbullying Awareness Module.</div>
+  </footer>
+
+  <script>
+    const key = "shielda-upstander";
+    const saved = new Set(JSON.parse(localStorage.getItem(key) || "[]"));
+    const checkboxes = document.querySelectorAll("#upstanderList input[type='checkbox']");
+    const status = document.getElementById("upStatus");
+
+    function updateStatus() {
+      const done = document.querySelectorAll("#upstanderList input:checked").length;
+      status.textContent = `${done} of ${checkboxes.length} actions checked`;
+      status.style.color = done === checkboxes.length ? "var(--ok)" : "var(--muted)";
+    }
+
+    checkboxes.forEach((cb) => {
+      if (saved.has(cb.dataset.key)) cb.checked = true;
+      cb.addEventListener("change", () => {
+        if (cb.checked) saved.add(cb.dataset.key);
+        else saved.delete(cb.dataset.key);
+        localStorage.setItem(key, JSON.stringify([...saved]));
+        updateStatus();
+      });
+    });
+
+    updateStatus();
+  </script>
+</body>
+</html>

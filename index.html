@@ -715,6 +715,7 @@
             <h3 style="margin:0 0 0.65rem;color:var(--red);">Earned Badges &amp; Rewards</h3>
             <div class="grid-4" id="badgesGrid"></div>
           </div>
+          <div class="card highlight" id="certCard"></div>
           <div class="grid-2" id="progGrid"></div>
         </section>
 
@@ -1254,6 +1255,45 @@
           </div>`
           )
           .join("");
+
+        const certCard = document.getElementById("certCard");
+        const certUnlocked = aw >= modules.length && quizBest >= 80;
+        const recipient = localStorage.getItem("shielda-user-name") || "Dharshan";
+        const todayStr = new Date().toLocaleDateString();
+
+        if (!certUnlocked) {
+          certCard.innerHTML = `
+            <h3 style="margin:0 0 0.35rem;color:var(--red);">Completion Certificate</h3>
+            <p class="muted" style="margin:0;">Complete all ${modules.length} learning modules (${aw}/${modules.length}) and score at least 80% on the quiz (best: ${quizBest}%) to unlock your certificate.</p>`;
+        } else {
+          certCard.innerHTML = `
+            <div style="border:2px dashed var(--red-border);border-radius:12px;padding:1.25rem;text-align:center;background:var(--bg);">
+              <span class="badge ok">Certificate Unlocked</span>
+              <h3 style="margin:0.5rem 0 0.25rem;font-size:1.25rem;">Certificate of Completion</h3>
+              <p class="muted" style="margin:0 0 0.5rem;">Awarded to <strong style="color:var(--ink);">${recipient}</strong> for completing all Shielda Cybersecurity &amp; Privacy modules and passing the assessment (${quizBest}%).</p>
+              <div class="muted" style="font-size:0.8rem;margin-bottom:0.85rem;">Issued on ${todayStr} • Shielda</div>
+              <button class="btn btn-red" id="downloadCertBtn" type="button">Download Certificate</button>
+            </div>`;
+          document.getElementById("downloadCertBtn").addEventListener("click", () => {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560">
+              <rect width="900" height="560" fill="#ffffff"/>
+              <rect x="24" y="24" width="852" height="512" rx="18" fill="none" stroke="#dc2626" stroke-width="6"/>
+              <text x="450" y="120" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#dc2626">SHIELDA CYBERSECURITY &amp; PRIVACY</text>
+              <text x="450" y="185" text-anchor="middle" font-family="system-ui,sans-serif" font-size="42" font-weight="800" fill="#111827">Certificate of Completion</text>
+              <text x="450" y="250" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" fill="#4b5563">This certifies that</text>
+              <text x="450" y="310" text-anchor="middle" font-family="system-ui,sans-serif" font-size="36" font-weight="800" fill="#dc2626">${recipient.replace(/</g, "&lt;")}</text>
+              <text x="450" y="365" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" fill="#4b5563">has completed all ${modules.length} learning modules and passed the assessment (${quizBest}%).</text>
+              <text x="450" y="455" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" fill="#6b7280">Issued on ${todayStr}</text>
+            </svg>`;
+            const blob = new Blob([svg], { type: "image/svg+xml" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "shielda-certificate.svg";
+            a.click();
+            URL.revokeObjectURL(url);
+          });
+        }
 
         const completedLessons = modules.filter((m) => awDone.has(m.id));
         const lessonsHtml = completedLessons.length

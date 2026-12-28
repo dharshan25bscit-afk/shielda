@@ -162,12 +162,45 @@
       color: var(--white);
     }
 
-    /* Cards */
+    /* Topic sections & Cards */
+    .topic-group {
+      margin-bottom: 2.2rem;
+    }
+
+    .topic-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 0 0.9rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--red-border);
+      font-size: 1.25rem;
+    }
+
+    .topic-count {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--red);
+      background: var(--red-soft);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
     .modules-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.2rem;
-      margin-bottom: 2.5rem;
+    }
+
+    .tips-list {
+      margin: 0.25rem 0 0.5rem;
+      padding-left: 1.15rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .tips-list li {
+      margin-bottom: 0.2rem;
     }
 
     .module-card {
@@ -359,7 +392,7 @@
       <button class="filter-btn" data-cat="Devices" type="button">Devices</button>
     </div>
 
-    <div class="modules-grid" id="modulesGrid"></div>
+    <div id="modulesContainer"></div>
 
     <section class="quiz-card">
       <h2>Quick Safety Quiz</h2>
@@ -396,14 +429,17 @@
 
   <script>
     const modules = [
-      { id: "m1", cat: "Phishing", duration: "3 min", title: "Spotting Phishing Emails", desc: "Check sender domains, watch for artificial urgency, and hover over links before clicking." },
-      { id: "m2", cat: "Passwords", duration: "4 min", title: "Strong Passphrases & Managers", desc: "Combine unrelated words for length and never reuse the same password across sites." },
-      { id: "m3", cat: "Passwords", duration: "2 min", title: "Why MFA Matters", desc: "Enable authenticator apps or security keys on email, banking, and work accounts." },
-      { id: "m4", cat: "Privacy", duration: "3 min", title: "Safe Public Wi-Fi Habits", desc: "Avoid sensitive logins on untrusted networks and prefer encrypted HTTPS or VPN connections." },
-      { id: "m5", cat: "Devices", duration: "3 min", title: "Keep Software Updated", desc: "Automatic OS and browser updates patch known security bugs before attackers exploit them." },
-      { id: "m6", cat: "Privacy", duration: "2 min", title: "Review App Permissions", desc: "Periodically revoke camera, microphone, and location access for apps that do not need it." },
+      { id: "m1", cat: "Phishing", duration: "3 min", title: "Spotting Phishing Emails", desc: "Learn how to identify fake messages before clicking or replying.", tips: ["Check the real sender domain", "Watch for urgent threats", "Hover links before clicking"] },
+      { id: "m7", cat: "Phishing", duration: "2 min", title: "Smishing & Fake Calls", desc: "Stay safe from suspicious SMS links and impersonation phone calls.", tips: ["Never share OTP codes", "Call back using official numbers", "Ignore unexpected prize links"] },
+      { id: "m2", cat: "Passwords", duration: "4 min", title: "Strong Passphrases & Managers", desc: "Create memorable, hard-to-guess passwords for every account.", tips: ["Use 12+ characters or 4 random words", "Avoid reusing passwords", "Store them in a password manager"] },
+      { id: "m3", cat: "Passwords", duration: "2 min", title: "Why MFA Matters", desc: "Add a second verification step to block unauthorized logins.", tips: ["Prefer authenticator apps over SMS", "Save backup codes offline", "Enable MFA on email first"] },
+      { id: "m4", cat: "Privacy", duration: "3 min", title: "Safe Public Wi-Fi Habits", desc: "Protect your personal data on café, airport, and hotel networks.", tips: ["Avoid banking on open Wi-Fi", "Use HTTPS-only sites", "Turn off auto-connect"] },
+      { id: "m6", cat: "Privacy", duration: "2 min", title: "Review App Permissions", desc: "Limit what mobile and desktop apps can access in the background.", tips: ["Audit camera & mic access", "Use approximate location when possible", "Remove unused apps"] },
+      { id: "m5", cat: "Devices", duration: "3 min", title: "Keep Software Updated", desc: "Updates patch known security bugs before attackers exploit them.", tips: ["Turn on auto-updates for OS", "Update browsers promptly", "Restart after critical patches"] },
+      { id: "m8", cat: "Devices", duration: "3 min", title: "Backups & Screen Locks", desc: "Protect against lost devices and accidental data loss.", tips: ["Enable auto-lock after 2 minutes", "Use encrypted cloud or offline backups", "Test restoring a backup once"] },
     ];
 
+    const topicOrder = ["Phishing", "Passwords", "Privacy", "Devices"];
     let completed = new Set(JSON.parse(localStorage.getItem("shielda-awareness-done") || "[]"));
     let activeCat = "all";
 
@@ -414,27 +450,46 @@
     }
 
     function renderModules() {
-      const grid = document.getElementById("modulesGrid");
-      const list = modules.filter((m) => activeCat === "all" || m.cat === activeCat);
-      grid.innerHTML = list
-        .map((m) => {
-          const isDone = completed.has(m.id);
+      const container = document.getElementById("modulesContainer");
+      const topics = activeCat === "all" ? topicOrder : [activeCat];
+      container.innerHTML = topics
+        .map((topic) => {
+          const items = modules.filter((m) => m.cat === topic);
+          if (!items.length) return "";
+          const doneCount = items.filter((m) => completed.has(m.id)).length;
           return `
-        <article class="module-card ${isDone ? "done" : ""}">
-          <div class="module-top">
-            <span class="tag">${m.cat}</span>
-            <span class="duration">${m.duration}</span>
+        <section class="topic-group" aria-label="${topic} educational cards">
+          <h2 class="topic-heading">
+            <span>${topic}</span>
+            <span class="topic-count">${doneCount} / ${items.length} done</span>
+          </h2>
+          <div class="modules-grid">
+            ${items
+              .map((m) => {
+                const isDone = completed.has(m.id);
+                return `
+              <article class="module-card ${isDone ? "done" : ""}">
+                <div class="module-top">
+                  <span class="tag">${m.cat}</span>
+                  <span class="duration">${m.duration}</span>
+                </div>
+                <h3>${m.title}</h3>
+                <p>${m.desc}</p>
+                <ul class="tips-list">
+                  ${m.tips.map((t) => `<li>${t}</li>`).join("")}
+                </ul>
+                <button class="btn" data-id="${m.id}" type="button">
+                  ${isDone ? "Completed ✓" : "Mark as Complete"}
+                </button>
+              </article>`;
+              })
+              .join("")}
           </div>
-          <h2>${m.title}</h2>
-          <p>${m.desc}</p>
-          <button class="btn" data-id="${m.id}" type="button">
-            ${isDone ? "Completed ✓" : "Mark as Complete"}
-          </button>
-        </article>`;
+        </section>`;
         })
         .join("");
 
-      grid.querySelectorAll("button[data-id]").forEach((btn) => {
+      container.querySelectorAll("button[data-id]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const id = btn.dataset.id;
           if (completed.has(id)) completed.delete(id);

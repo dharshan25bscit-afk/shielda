@@ -221,6 +221,36 @@
     .hidden {
       display: none !important;
     }
+
+    .review-list {
+      text-align: left;
+      margin: 1.5rem 0;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      background: var(--bg);
+      font-size: 0.88rem;
+    }
+
+    .review-item.ok {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+
+    .review-item.bad {
+      border-color: var(--red-border);
+      background: var(--red-soft);
+    }
+
+    .review-item strong {
+      display: block;
+      margin-bottom: 0.25rem;
+    }
   </style>
 </head>
 <body>
@@ -243,6 +273,7 @@
       <div id="quizArea">
         <div class="top-meta">
           <span id="qCounter">Question 1 of 6</span>
+          <span id="liveScore">Score: 0</span>
           <span id="topicTag">Phishing</span>
         </div>
         <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
@@ -259,6 +290,7 @@
         <h1 id="resultTitle">Quiz Complete</h1>
         <p id="resultSub" style="color:var(--muted);margin:0 0 1.25rem;"></p>
         <p id="bestScore" style="font-size:0.88rem;font-weight:600;color:var(--red);margin:0 0 1.25rem;"></p>
+        <div class="review-list" id="reviewList"></div>
         <button class="btn" id="retryBtn" type="button">Retake Quiz</button>
       </div>
     </div>
@@ -336,10 +368,12 @@
 
     let idx = 0;
     let score = 0;
+    let userAnswers = [];
 
     const quizArea = document.getElementById("quizArea");
     const resultArea = document.getElementById("resultArea");
     const qCounter = document.getElementById("qCounter");
+    const liveScore = document.getElementById("liveScore");
     const topicTag = document.getElementById("topicTag");
     const progressFill = document.getElementById("progressFill");
     const questionText = document.getElementById("questionText");
@@ -350,6 +384,7 @@
     function renderQuestion() {
       const item = questions[idx];
       qCounter.textContent = `Question ${idx + 1} of ${questions.length}`;
+      liveScore.textContent = `Score: ${score}`;
       topicTag.textContent = item.topic;
       progressFill.style.width = `${(idx / questions.length) * 100}%`;
       questionText.textContent = item.q;
@@ -364,10 +399,12 @@
       optionsBox.querySelectorAll(".opt-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const picked = Number(btn.dataset.i);
+          userAnswers[idx] = picked;
           const all = optionsBox.querySelectorAll(".opt-btn");
           all.forEach((b) => (b.disabled = true));
           if (picked === item.answer) {
             score++;
+            liveScore.textContent = `Score: ${score}`;
             btn.classList.add("correct");
             feedback.style.color = "var(--ok)";
             feedback.textContent = `Correct! ${item.explanation}`;
@@ -396,6 +433,20 @@
       const best = Math.max(prevBest, pct);
       localStorage.setItem("shielda-quiz-best", String(best));
       document.getElementById("bestScore").textContent = `Best score: ${best}%`;
+
+      document.getElementById("reviewList").innerHTML = questions
+        .map((item, i) => {
+          const picked = userAnswers[i];
+          const isOk = picked === item.answer;
+          return `
+        <div class="review-item ${isOk ? "ok" : "bad"}">
+          <strong>${i + 1}. ${item.q}</strong>
+          <div>Your answer: ${item.options[picked] ?? "Not answered"}</div>
+          <div>Correct answer: ${item.options[item.answer]}</div>
+          <div style="margin-top:0.25rem;color:var(--muted);"><em>${item.explanation}</em></div>
+        </div>`;
+        })
+        .join("");
     }
 
     nextBtn.addEventListener("click", () => {
@@ -407,6 +458,7 @@
     document.getElementById("retryBtn").addEventListener("click", () => {
       idx = 0;
       score = 0;
+      userAnswers = [];
       resultArea.classList.add("hidden");
       quizArea.classList.remove("hidden");
       renderQuestion();

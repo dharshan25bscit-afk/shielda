@@ -581,11 +581,22 @@
         <!-- AWARENESS -->
         <section class="view" id="view-awareness">
           <div class="card highlight" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
-            <div>
+            <div style="flex:1;min-width:220px;">
               <span class="badge">Daily Awareness Tip</span>
               <p id="dailyTipText" style="margin:0.35rem 0 0;font-weight:600;"></p>
             </div>
-            <button class="btn" id="nextTipBtn" type="button">Next Tip</button>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <button class="btn btn-red" id="saveTipBtn" type="button">Save Tip</button>
+              <button class="btn" id="nextTipBtn" type="button">Next Tip</button>
+            </div>
+          </div>
+
+          <div class="card" id="savedTipsCard">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.6rem;">
+              <strong style="color:var(--red);">Saved Safety Tips (<span id="savedTipsCount">0</span>)</strong>
+              <button class="btn" id="clearTipsBtn" type="button" style="padding:0.3rem 0.7rem;font-size:0.8rem;">Clear All</button>
+            </div>
+            <div class="list" id="savedTipsList"></div>
           </div>
 
           <div class="card">
@@ -812,11 +823,66 @@
         "Never share OTP codes or PINs over unsolicited calls or texts.",
       ];
       let tipIdx = new Date().getDate() % tips.length;
-      document.getElementById("dailyTipText").textContent = tips[tipIdx];
+      let savedTips = JSON.parse(localStorage.getItem("shielda-saved-tips") || "[]");
+
+      function renderDailyTip() {
+        const current = tips[tipIdx];
+        document.getElementById("dailyTipText").textContent = current;
+        const isSaved = savedTips.includes(current);
+        const saveBtn = document.getElementById("saveTipBtn");
+        saveBtn.textContent = isSaved ? "Saved ✓" : "Save Tip";
+      }
+
+      function renderSavedTips() {
+        document.getElementById("savedTipsCount").textContent = savedTips.length;
+        const listEl = document.getElementById("savedTipsList");
+        if (!savedTips.length) {
+          listEl.innerHTML = `<p class="muted" style="margin:0;">No saved tips yet. Click "Save Tip" above to bookmark important safety advice.</p>`;
+          return;
+        }
+        listEl.innerHTML = savedTips
+          .map(
+            (t, i) => `
+          <div class="list-item">
+            <span style="font-size:0.9rem;">${t}</span>
+            <button class="btn" data-rm-tip="${i}" type="button" style="padding:0.3rem 0.7rem;font-size:0.8rem;">Remove</button>
+          </div>`
+          )
+          .join("");
+        listEl.querySelectorAll("[data-rm-tip]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            savedTips.splice(Number(btn.dataset.rmTip), 1);
+            localStorage.setItem("shielda-saved-tips", JSON.stringify(savedTips));
+            renderDailyTip();
+            renderSavedTips();
+          });
+        });
+      }
+
+      document.getElementById("saveTipBtn").addEventListener("click", () => {
+        const current = tips[tipIdx];
+        const idx = savedTips.indexOf(current);
+        if (idx === -1) savedTips.push(current);
+        else savedTips.splice(idx, 1);
+        localStorage.setItem("shielda-saved-tips", JSON.stringify(savedTips));
+        renderDailyTip();
+        renderSavedTips();
+      });
+
+      document.getElementById("clearTipsBtn").addEventListener("click", () => {
+        savedTips = [];
+        localStorage.removeItem("shielda-saved-tips");
+        renderDailyTip();
+        renderSavedTips();
+      });
+
       document.getElementById("nextTipBtn").addEventListener("click", () => {
         tipIdx = (tipIdx + 1) % tips.length;
-        document.getElementById("dailyTipText").textContent = tips[tipIdx];
+        renderDailyTip();
       });
+
+      renderDailyTip();
+      renderSavedTips();
 
       const modules = [
         { id: "m1", cat: "Phishing", title: "Spotting Phishing Emails", desc: "Check sender domains and hover links before clicking." },

@@ -636,6 +636,11 @@
           </div>
 
           <div class="grid-3" id="awGrid"></div>
+
+          <div class="card highlight">
+            <h3 style="margin:0 0 0.75rem;color:var(--red);">Common Cybersecurity Myths vs. Facts</h3>
+            <div class="grid-2" id="mythsGrid"></div>
+          </div>
         </section>
 
         <!-- SAFETY MODULES -->
@@ -1067,6 +1072,22 @@
             else awDone.add(b.dataset.aw);
             localStorage.setItem("shielda-awareness-done", JSON.stringify([...awDone]));
             renderAwareness();
+
+      const myths = [
+        { myth: "Strong passwords never need to be unique.", fact: "If one site leaks your password, attackers test it on your other accounts. Always use unique passwords." },
+        { myth: "Incognito / Private mode makes you completely anonymous.", fact: "Private mode only stops your browser from saving local history; websites and networks can still see your traffic." },
+        { myth: "Only Windows PCs get malware or scams.", fact: "Phones, tablets, and Macs are also targeted by phishing, malicious apps, and social engineering." },
+        { myth: "If a website has HTTPS, it is 100% safe.", fact: "HTTPS encrypts the connection, but phishing sites can also use HTTPS—always verify the domain name." },
+      ];
+      document.getElementById("mythsGrid").innerHTML = myths
+        .map(
+          (m) => `
+        <div class="card" style="background:var(--bg);">
+          <div style="margin-bottom:0.45rem;"><span class="badge">Myth</span> <strong style="font-size:0.92rem;">${m.myth}</strong></div>
+          <div><span class="badge ok">Fact</span> <span class="muted" style="font-size:0.88rem;">${m.fact}</span></div>
+        </div>`
+        )
+        .join("");
           })
         );
       }
@@ -1076,9 +1097,41 @@
           b.classList.add("active");
           awCat = b.dataset.cat;
           renderAwareness();
+
+      const myths = [
+        { myth: "Strong passwords never need to be unique.", fact: "If one site leaks your password, attackers test it on your other accounts. Always use unique passwords." },
+        { myth: "Incognito / Private mode makes you completely anonymous.", fact: "Private mode only stops your browser from saving local history; websites and networks can still see your traffic." },
+        { myth: "Only Windows PCs get malware or scams.", fact: "Phones, tablets, and Macs are also targeted by phishing, malicious apps, and social engineering." },
+        { myth: "If a website has HTTPS, it is 100% safe.", fact: "HTTPS encrypts the connection, but phishing sites can also use HTTPS—always verify the domain name." },
+      ];
+      document.getElementById("mythsGrid").innerHTML = myths
+        .map(
+          (m) => `
+        <div class="card" style="background:var(--bg);">
+          <div style="margin-bottom:0.45rem;"><span class="badge">Myth</span> <strong style="font-size:0.92rem;">${m.myth}</strong></div>
+          <div><span class="badge ok">Fact</span> <span class="muted" style="font-size:0.88rem;">${m.fact}</span></div>
+        </div>`
+        )
+        .join("");
         })
       );
       renderAwareness();
+
+      const myths = [
+        { myth: "Strong passwords never need to be unique.", fact: "If one site leaks your password, attackers test it on your other accounts. Always use unique passwords." },
+        { myth: "Incognito / Private mode makes you completely anonymous.", fact: "Private mode only stops your browser from saving local history; websites and networks can still see your traffic." },
+        { myth: "Only Windows PCs get malware or scams.", fact: "Phones, tablets, and Macs are also targeted by phishing, malicious apps, and social engineering." },
+        { myth: "If a website has HTTPS, it is 100% safe.", fact: "HTTPS encrypts the connection, but phishing sites can also use HTTPS—always verify the domain name." },
+      ];
+      document.getElementById("mythsGrid").innerHTML = myths
+        .map(
+          (m) => `
+        <div class="card" style="background:var(--bg);">
+          <div style="margin-bottom:0.45rem;"><span class="badge">Myth</span> <strong style="font-size:0.92rem;">${m.myth}</strong></div>
+          <div><span class="badge ok">Fact</span> <span class="muted" style="font-size:0.88rem;">${m.fact}</span></div>
+        </div>`
+        )
+        .join("");
 
       // Password checker & Fraud check
       const pwdInput = document.getElementById("pwdInput");
@@ -1205,6 +1258,22 @@
         localStorage.removeItem("shielda-quiz-last");
         localStorage.removeItem("shielda-quiz-attempts");
         renderAwareness();
+
+      const myths = [
+        { myth: "Strong passwords never need to be unique.", fact: "If one site leaks your password, attackers test it on your other accounts. Always use unique passwords." },
+        { myth: "Incognito / Private mode makes you completely anonymous.", fact: "Private mode only stops your browser from saving local history; websites and networks can still see your traffic." },
+        { myth: "Only Windows PCs get malware or scams.", fact: "Phones, tablets, and Macs are also targeted by phishing, malicious apps, and social engineering." },
+        { myth: "If a website has HTTPS, it is 100% safe.", fact: "HTTPS encrypts the connection, but phishing sites can also use HTTPS—always verify the domain name." },
+      ];
+      document.getElementById("mythsGrid").innerHTML = myths
+        .map(
+          (m) => `
+        <div class="card" style="background:var(--bg);">
+          <div style="margin-bottom:0.45rem;"><span class="badge">Myth</span> <strong style="font-size:0.92rem;">${m.myth}</strong></div>
+          <div><span class="badge ok">Fact</span> <span class="muted" style="font-size:0.88rem;">${m.fact}</span></div>
+        </div>`
+        )
+        .join("");
         renderProgress();
       });
 

@@ -935,7 +935,10 @@
         else {
           const pct = Math.round((qScore / quizData.length) * 100);
           const best = Math.max(pct, Number(localStorage.getItem("shielda-quiz-best") || 0));
+          const attempts = Number(localStorage.getItem("shielda-quiz-attempts") || 0) + 1;
           localStorage.setItem("shielda-quiz-best", String(best));
+          localStorage.setItem("shielda-quiz-last", String(pct));
+          localStorage.setItem("shielda-quiz-attempts", String(attempts));
           document.getElementById("qFill").style.width = "100%";
           document.getElementById("qText").textContent = `Quiz Complete! You scored ${qScore} / ${quizData.length} (${pct}%). Best: ${best}%.`;
           document.getElementById("qOptions").innerHTML = "";
@@ -951,17 +954,42 @@
       function renderProgress() {
         const aw = awDone.size;
         const quizBest = Math.min(100, Number(localStorage.getItem("shielda-quiz-best") || 0));
+        const quizLast = Math.min(100, Number(localStorage.getItem("shielda-quiz-last") || 0));
+        const quizAttempts = Number(localStorage.getItem("shielda-quiz-attempts") || 0);
         const pct = Math.round(((aw / modules.length) * 0.7 + (quizBest / 100) * 0.3) * 100);
         document.getElementById("progOverallFill").style.width = `${pct}%`;
-        document.getElementById("progOverallMeta").textContent = `${pct}% overall (${aw}/${modules.length} modules, best quiz ${quizBest}%)`;
+        document.getElementById("progOverallMeta").textContent = `${pct}% overall (${aw}/${modules.length} lessons, best quiz ${quizBest}%)`;
+
+        const completedLessons = modules.filter((m) => awDone.has(m.id));
+        const lessonsHtml = completedLessons.length
+          ? completedLessons
+              .map((m) => `<div class="list-item"><span><strong>${m.title}</strong> <span class="muted">(${m.cat})</span></span><span class="badge ok">Completed</span></div>`)
+              .join("")
+          : `<p class="muted" style="margin:0;">No lessons completed yet. Visit Awareness Learning to start.</p>`;
+
+        const perfLabel = quizAttempts === 0 ? "Not attempted" : quizBest >= 80 ? "Excellent" : quizBest >= 50 ? "Good" : "Keep Practicing";
+
         document.getElementById("progGrid").innerHTML = `
-          <div class="card"><strong>Awareness Modules</strong><p class="muted">${aw} / ${modules.length} completed</p></div>
-          <div class="card"><strong>Best Quiz Score</strong><p class="muted">${quizBest}%</p></div>`;
+          <div class="card">
+            <h3 style="margin:0 0 0.6rem;color:var(--red);">Completed Lessons (${aw} / ${modules.length})</h3>
+            <div class="list">${lessonsHtml}</div>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 0.6rem;color:var(--red);">Quiz Performance</h3>
+            <div class="list">
+              <div class="list-item"><span>Best Score</span><strong>${quizBest}%</strong></div>
+              <div class="list-item"><span>Last Score</span><strong>${quizAttempts ? quizLast + "%" : "—"}</strong></div>
+              <div class="list-item"><span>Attempts</span><strong>${quizAttempts}</strong></div>
+              <div class="list-item"><span>Rating</span><span class="badge ${quizBest >= 80 ? "ok" : ""}">${perfLabel}</span></div>
+            </div>
+          </div>`;
       }
       document.getElementById("progResetBtn").addEventListener("click", () => {
         awDone.clear();
         localStorage.removeItem("shielda-awareness-done");
         localStorage.removeItem("shielda-quiz-best");
+        localStorage.removeItem("shielda-quiz-last");
+        localStorage.removeItem("shielda-quiz-attempts");
         renderAwareness();
         renderProgress();
       });

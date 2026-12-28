@@ -1,319 +1,1022 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shielda — Cybersecurity &amp; Privacy Dashboard</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Shielda — Cybersecurity &amp; Privacy Application</title>
+  <style>
+    :root {
+      --red: #dc2626;
+      --red-dark: #b91c1c;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --white: #ffffff;
+      --bg: #f9fafb;
+      --ink: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #d97706;
+      --radius: 14px;
+      --sidebar-w: 250px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--white);
+      border-right: 1px solid var(--border);
+      padding: 1.15rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 40;
+      transition: transform 0.25s ease;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      padding: 0.2rem 0.4rem 1rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.62rem 0.85rem;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+      font-weight: 500;
+      font-size: 0.92rem;
+    }
+
+    .nav-btn:hover {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .nav-btn.active {
+      background: var(--red-soft);
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .sidebar-foot {
+      border-top: 1px solid var(--border);
+      padding-top: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+    }
+
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 30;
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      cursor: pointer;
+      font-size: 1.15rem;
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--red);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .content {
+      padding: 1.5rem;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .view {
+      display: none;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    /* Common components */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.3rem;
+    }
+
+    .card.highlight {
+      border-color: var(--red-border);
+    }
+
+    .hero-box {
+      background: linear-gradient(135deg, var(--red-soft) 0%, var(--white) 70%);
+      border: 1px solid var(--red-border);
+      border-radius: 18px;
+      padding: 2rem;
+    }
+
+    .hero-box h2 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-box h2 span {
+      color: var(--red);
+    }
+
+    .hero-box p {
+      margin: 0 0 1.25rem;
+      color: var(--muted);
+      max-width: 600px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--red-border);
+      background: var(--white);
+      color: var(--red);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--red-soft);
+    }
+
+    .btn-red {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+    }
+
+    .btn-red:hover {
+      background: var(--red-dark);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      padding: 0.36rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .badge.ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .progress-track {
+      height: 9px;
+      background: var(--red-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.5rem 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--red);
+      transition: width 0.25s ease;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .input {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--white);
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: var(--red);
+    }
+
+    .check-list {
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .check-list label {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.58rem 0.8rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 0.75rem 0.95rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      cursor: pointer;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .opt-btn.correct {
+      border-color: #22c55e;
+      background: var(--ok-bg);
+      color: var(--ok);
+      font-weight: 700;
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--red);
+      background: var(--red-soft);
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      padding: 0.95rem 1.1rem;
+      border: none;
+      background: transparent;
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 1.1rem 0.95rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 820px) {
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        transform: translateX(-100%);
+      }
+
+      .sidebar.open { transform: translateX(0); }
+      .backdrop.show { display: block; }
+      .menu-btn { display: grid; place-items: center; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .grid-4, .grid-3 { grid-template-columns: 1fr; }
+      .content { padding: 1rem; }
+    }
+  </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- Mobile backdrop -->
-    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+    <div class="backdrop" id="backdrop"></div>
 
-    <!-- Sidebar -->
-    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+    <aside class="sidebar" id="sidebar" aria-label="Shielda navigation">
       <div class="brand">
-        <div class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-            <path d="M9 12l2 2 4-4" />
-          </svg>
-        </div>
-        <div class="brand-text">
-          <span class="brand-name">Shielda</span>
-          <span class="brand-tag">Privacy Suite</span>
-        </div>
+        <img src="shielda-logo.svg" alt="Shielda" height="34" />
       </div>
-
-      <nav class="nav-menu">
-        <button class="nav-item active" data-view="overview" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-          <span>Overview</span>
-        </button>
-        <button class="nav-item" data-view="firewall" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          <span>Network &amp; Firewall</span>
-        </button>
-        <button class="nav-item" data-view="alerts" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          <span>Threat Alerts</span>
-          <span class="nav-badge" id="alertBadge">4</span>
-        </button>
-        <button class="nav-item" data-view="vault" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <span>Privacy Vault</span>
-        </button>
-        <button class="nav-item" data-view="devices" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          <span>Devices</span>
-        </button>
-        <button class="nav-item" data-view="settings" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          <span>Settings</span>
-        </button>
+      <nav class="nav-list">
+        <button class="nav-btn active" data-view="home" type="button">Home</button>
+        <button class="nav-btn" data-view="dashboard" type="button">User Dashboard</button>
+        <button class="nav-btn" data-view="awareness" type="button">Awareness Learning</button>
+        <button class="nav-btn" data-view="topics" type="button">Safety Modules</button>
+        <button class="nav-btn" data-view="quiz" type="button">Quiz &amp; Scenarios</button>
+        <button class="nav-btn" data-view="progress" type="button">Progress Tracker</button>
+        <button class="nav-btn" data-view="reference" type="button">Reference Guide</button>
+        <button class="nav-btn" data-view="reporting" type="button">Reporting Resources</button>
+        <button class="nav-btn" data-view="help" type="button">FAQ &amp; About</button>
+        <button class="nav-btn" data-view="account" type="button">Sign In / Register</button>
       </nav>
-
-      <div class="sidebar-footer">
-        <div class="status-pill">
-          <span class="dot pulse" id="globalStatusDot"></span>
-          <span id="globalStatusText">System Protected</span>
-        </div>
-        <p class="demo-note">Simulated local dashboard</p>
+      <div class="sidebar-foot">
+        <span class="muted">Red &amp; White Suite</span>
+        <span class="badge ok">Protected</span>
       </div>
     </aside>
 
-    <!-- Main area -->
-    <div class="main-area">
+    <div class="main">
       <header class="topbar">
         <div class="topbar-left">
-          <button class="icon-btn mobile-menu-btn" id="menuToggle" type="button" aria-label="Open menu">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-          </button>
-          <div>
-            <h1 class="page-title" id="pageTitle">Security Overview</h1>
-            <p class="page-subtitle" id="pageSubtitle">Real-time monitoring across your devices and network</p>
-          </div>
+          <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">&#9776;</button>
+          <h1 id="pageTitle">Home</h1>
         </div>
-
-        <div class="topbar-right">
-          <button class="btn btn-primary" id="quickScanBtn" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
-            <span>Quick Scan</span>
-          </button>
-          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
-            <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          </button>
+        <div class="user-chip" id="userChip" title="Manage account">
+          <div class="avatar" id="userAvatar">D</div>
+          <span id="userNameTop">Dharshan</span>
         </div>
       </header>
 
-      <!-- Live scan banner -->
-      <div class="scan-banner hidden" id="scanBanner" role="status" aria-live="polite">
-        <div class="scan-banner-head">
-          <span id="scanStatusText">Scanning system modules...</span>
-          <span id="scanPercent">0%</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="scanProgress"></div>
-        </div>
-      </div>
-
       <main class="content">
-        <!-- OVERVIEW VIEW -->
-        <section class="view active" id="view-overview">
-          <div class="grid-hero">
-            <div class="card score-card">
-              <div class="score-ring-wrap">
-                <svg class="score-ring" viewBox="0 0 120 120" aria-hidden="true">
-                  <circle class="ring-bg" cx="60" cy="60" r="52" />
-                  <circle class="ring-fg" id="scoreRingCircle" cx="60" cy="60" r="52" />
-                </svg>
-                <div class="score-value">
-                  <strong id="scoreNumber">92</strong>
-                  <span>/ 100</span>
-                </div>
-              </div>
-              <div class="score-meta">
-                <h2>Security Score</h2>
-                <p id="scoreCaption">Strong protection. All core shields are active.</p>
-                <div class="score-tags">
-                  <span class="badge badge-ok" id="lastScanLabel">Last scan: Just now</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="kpi-grid">
-              <div class="card kpi-card">
-                <span class="kpi-label">Threats Blocked</span>
-                <strong class="kpi-value" id="kpiThreats">1,284</strong>
-                <span class="kpi-trend positive">+12% this week</span>
-              </div>
-              <div class="card kpi-card">
-                <span class="kpi-label">Trackers Stopped</span>
-                <strong class="kpi-value" id="kpiTrackers">4,920</strong>
-                <span class="kpi-trend positive">Zero leaks detected</span>
-              </div>
-              <div class="card kpi-card">
-                <span class="kpi-label">Protected Devices</span>
-                <strong class="kpi-value" id="kpiDevices">4 / 4</strong>
-                <span class="kpi-trend neutral">All endpoints online</span>
-              </div>
-              <div class="card kpi-card">
-                <span class="kpi-label">Active Shields</span>
-                <strong class="kpi-value" id="kpiShields">5 / 5</strong>
-                <span class="kpi-trend positive">Optimal coverage</span>
-              </div>
+        <!-- HOME -->
+        <section class="view active" id="view-home">
+          <div class="hero-box">
+            <span class="badge">Cybersecurity &amp; Privacy Suite</span>
+            <h2>Protect every device with <span>Shielda</span>.</h2>
+            <p>One unified, responsive application for your security dashboard, awareness modules, interactive quizzes, searchable reference guide, and official reporting resources.</p>
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+              <button class="btn btn-red" data-jump="dashboard" type="button">Open Dashboard</button>
+              <button class="btn" data-jump="awareness" type="button">Start Learning</button>
+              <button class="btn" data-jump="quiz" type="button">Take Quiz</button>
             </div>
           </div>
 
-          <div class="grid-two">
-            <div class="card chart-card">
-              <div class="card-header">
-                <h3>Blocked Traffic (Last 7 Days)</h3>
-                <span class="muted">Threats &amp; trackers</span>
-              </div>
-              <div class="canvas-wrap">
-                <canvas id="trafficChart" aria-label="Bar and line chart of blocked traffic over 7 days"></canvas>
-              </div>
-            </div>
-
+          <div class="grid-3">
             <div class="card">
-              <div class="card-header">
-                <h3>Core Protection</h3>
-                <span class="muted">Toggle modules</span>
-              </div>
-              <div class="toggle-list" id="protectionToggles"></div>
+              <h3 style="margin:0 0 0.35rem;color:var(--red);">User Dashboard</h3>
+              <p class="muted" style="margin:0;">Monitor security score, manage devices, and run quick scans.</p>
             </div>
+            <div class="card">
+              <h3 style="margin:0 0 0.35rem;color:var(--red);">Awareness &amp; Quizzes</h3>
+              <p class="muted" style="margin:0;">Topic-wise cards, daily tips, scenarios, and multiple-choice quizzes.</p>
+            </div>
+            <div class="card">
+              <h3 style="margin:0 0 0.35rem;color:var(--red);">Reference &amp; Reporting</h3>
+              <p class="muted" style="margin:0;">Searchable security glossary and verified cybercrime reporting portals.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section class="view" id="view-dashboard">
+          <div class="grid-4">
+            <div class="card"><span class="muted">Security Score</span><strong style="display:block;font-size:1.7rem;color:var(--red);">94%</strong></div>
+            <div class="card"><span class="muted">Active Devices</span><strong id="dashDevCount" style="display:block;font-size:1.7rem;">3 / 3</strong></div>
+            <div class="card"><span class="muted">Blocked Today</span><strong style="display:block;font-size:1.7rem;">48</strong></div>
+            <div class="card"><span class="muted">Current Plan</span><strong style="display:block;font-size:1.7rem;">Pro</strong></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="margin:0 0 0.75rem;">Quick Actions</h3>
+              <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+                <button class="btn btn-red" id="dashScanBtn" type="button">Run Quick Scan</button>
+                <button class="btn" id="dashLockBtn" type="button">Lock All Devices</button>
+              </div>
+              <p id="dashMsg" style="margin:0.75rem 0 0;font-weight:600;color:var(--red);min-height:1.2em;"></p>
+            </div>
+            <div class="card">
+              <h3 style="margin:0 0 0.75rem;">My Devices</h3>
+              <div class="list" id="dashDevices"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AWARENESS -->
+        <section class="view" id="view-awareness">
+          <div class="card highlight" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+            <div>
+              <span class="badge">Daily Awareness Tip</span>
+              <p id="dailyTipText" style="margin:0.35rem 0 0;font-weight:600;"></p>
+            </div>
+            <button class="btn" id="nextTipBtn" type="button">Next Tip</button>
           </div>
 
           <div class="card">
-            <div class="card-header">
-              <h3>Recent Activity</h3>
-              <button class="link-btn" data-jump="alerts" type="button">View all alerts</button>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+              <strong id="awProgressLabel">0 of 8 modules completed</strong>
+              <div class="pill-row" id="awFilters">
+                <button class="pill-btn active" data-cat="all" type="button">All</button>
+                <button class="pill-btn" data-cat="Phishing" type="button">Phishing</button>
+                <button class="pill-btn" data-cat="Passwords" type="button">Passwords</button>
+                <button class="pill-btn" data-cat="Privacy" type="button">Privacy</button>
+                <button class="pill-btn" data-cat="Devices" type="button">Devices</button>
+              </div>
             </div>
-            <div class="activity-list" id="activityList"></div>
+            <div class="progress-track"><div class="progress-fill" id="awProgressFill"></div></div>
           </div>
+
+          <div class="grid-3" id="awGrid"></div>
         </section>
 
-        <!-- FIREWALL VIEW -->
-        <section class="view" id="view-firewall">
-          <div class="card">
-            <div class="card-header wrap">
-              <div>
-                <h3>Firewall Rules</h3>
-                <p class="muted">Control inbound and outbound traffic policies</p>
+        <!-- SAFETY MODULES -->
+        <section class="view" id="view-topics">
+          <div class="grid-2">
+            <div class="card highlight">
+              <h3 style="margin:0 0 0.5rem;color:var(--red);">Password Strength Checker</h3>
+              <div style="display:flex;gap:0.5rem;margin-bottom:0.65rem;">
+                <input type="password" class="input" id="pwdInput" placeholder="Test a sample password..." autocomplete="off" />
+                <button class="btn" id="pwdToggle" type="button">Show</button>
               </div>
-              <input type="search" class="search-input" id="firewallSearch" placeholder="Search rules or ports..." aria-label="Search firewall rules" />
-            </div>
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Rule Name</th>
-                    <th>Direction</th>
-                    <th>Port / Protocol</th>
-                    <th>Action</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody id="firewallTableBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- ALERTS VIEW -->
-        <section class="view" id="view-alerts">
-          <div class="card">
-            <div class="card-header wrap">
-              <div>
-                <h3>Threat Alerts</h3>
-                <p class="muted">Review and resolve flagged security events</p>
-              </div>
-              <div class="filter-group" role="group" aria-label="Filter alerts by severity">
-                <button class="filter-btn active" data-severity="all" type="button">All</button>
-                <button class="filter-btn" data-severity="critical" type="button">Critical</button>
-                <button class="filter-btn" data-severity="warning" type="button">Warning</button>
-                <button class="filter-btn" data-severity="info" type="button">Info</button>
-              </div>
-            </div>
-            <div class="alerts-list" id="alertsList"></div>
-          </div>
-        </section>
-
-        <!-- VAULT VIEW -->
-        <section class="view" id="view-vault">
-          <div class="grid-two">
-            <div class="card">
-              <div class="card-header">
-                <h3>Password Strength Checker</h3>
-                <span class="muted">Runs locally in browser</span>
-              </div>
-              <label class="field-label" for="passwordInput">Test a password</label>
-              <div class="input-row">
-                <input type="password" id="passwordInput" class="text-input" placeholder="Enter a password to evaluate..." autocomplete="off" />
-                <button class="btn btn-secondary" id="togglePwdVisibility" type="button">Show</button>
-              </div>
-              <div class="strength-bar">
-                <div class="strength-fill" id="strengthFill"></div>
-              </div>
-              <div class="strength-meta">
-                <strong id="strengthLabel">Enter a password</strong>
-                <span id="strengthScore" class="muted">0 / 4</span>
-              </div>
-              <ul class="checklist" id="pwdChecklist">
-                <li data-rule="length">At least 12 characters</li>
-                <li data-rule="upper">Uppercase letter (A-Z)</li>
-                <li data-rule="number">Number (0-9)</li>
-                <li data-rule="symbol">Special symbol (!@#$...)</li>
-              </ul>
+              <div class="progress-track"><div class="progress-fill" id="pwdFill"></div></div>
+              <strong id="pwdLabel" class="muted">Enter a password (0 / 4)</strong>
             </div>
 
             <div class="card">
-              <div class="card-header">
-                <h3>Data Exposure Check</h3>
-                <span class="muted">Simulated check</span>
+              <h3 style="margin:0 0 0.5rem;color:var(--red);">Online Fraud Red-Flag Check</h3>
+              <div class="check-list" id="fraudChecks">
+                <label><input type="checkbox" class="fraud-cb" /> Pressures you to pay or act immediately</label>
+                <label><input type="checkbox" class="fraud-cb" /> Asks for OTP, PIN, or remote access</label>
+                <label><input type="checkbox" class="fraud-cb" /> Offer or prize sounds too good to be true</label>
               </div>
-              <p class="muted mb">Check whether an email address appears in mock breach records.</p>
-              <form id="breachForm" class="input-row">
-                <input type="email" id="breachEmail" class="text-input" placeholder="name@example.com" required />
-                <button class="btn btn-primary" type="submit">Check</button>
-              </form>
-              <div class="breach-result hidden" id="breachResult" role="status"></div>
+              <p id="fraudRisk" style="margin:0.65rem 0 0;font-weight:700;font-size:0.88rem;color:var(--ok);">0 warning signs selected.</p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <h3 style="margin:0 0 0.35rem;color:var(--red);">Phishing &amp; Malware</h3>
+              <p class="muted" style="margin:0;">Verify sender domains, avoid unknown attachments, and maintain offline backups against ransomware.</p>
+            </div>
+            <div class="card">
+              <h3 style="margin:0 0 0.35rem;color:var(--red);">Social &amp; Identity</h3>
+              <p class="muted" style="margin:0;">Keep profiles private, enable MFA, and never share IDs or OTPs over unsolicited calls.</p>
+            </div>
+            <div class="card">
+              <h3 style="margin:0 0 0.35rem;color:var(--red);">Cyberbullying Safety</h3>
+              <p class="muted" style="margin:0;">Do not engage with hostility—save screenshots, block/report accounts, and support targets.</p>
             </div>
           </div>
         </section>
 
-        <!-- DEVICES VIEW -->
-        <section class="view" id="view-devices">
-          <div class="devices-grid" id="devicesGrid"></div>
+        <!-- QUIZ & SCENARIOS -->
+        <section class="view" id="view-quiz">
+          <div class="card highlight" id="quizCard">
+            <div style="display:flex;justify-content:space-between;font-size:0.85rem;font-weight:700;color:var(--red);">
+              <span id="qCounter">Question 1 of 4</span>
+              <span id="qScore">Score: 0</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="qFill"></div></div>
+            <p id="qText" style="font-weight:700;font-size:1.08rem;margin:0.75rem 0;"></p>
+            <div class="list" id="qOptions"></div>
+            <p id="qFeedback" style="margin:0.75rem 0;font-weight:600;min-height:1.2em;"></p>
+            <button class="btn btn-red" id="qNextBtn" type="button" disabled>Next Question</button>
+          </div>
         </section>
 
-        <!-- SETTINGS VIEW -->
-        <section class="view" id="view-settings">
-          <div class="card settings-card">
-            <div class="card-header">
-              <h3>Preferences</h3>
-              <span class="muted">Saved automatically in your browser</span>
+        <!-- PROGRESS -->
+        <section class="view" id="view-progress">
+          <div class="card highlight" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+            <div style="flex:1;min-width:220px;">
+              <strong>Overall Learning Progress</strong>
+              <div class="progress-track"><div class="progress-fill" id="progOverallFill"></div></div>
+              <span class="muted" id="progOverallMeta">0%</span>
             </div>
-            <div class="toggle-list">
-              <div class="toggle-row">
-                <div>
-                  <strong>Dark Theme</strong>
-                  <p class="muted">Use the low-glare security interface</p>
-                </div>
-                <label class="switch">
-                  <input type="checkbox" id="settingsDarkToggle" checked />
-                  <span class="slider"></span>
-                </label>
-              </div>
-              <div class="toggle-row">
-                <div>
-                  <strong>Automatic Daily Scans</strong>
-                  <p class="muted">Run a background integrity check every 24 hours</p>
-                </div>
-                <label class="switch">
-                  <input type="checkbox" id="settingsAutoScan" checked />
-                  <span class="slider"></span>
-                </label>
-              </div>
-              <div class="toggle-row">
-                <div>
-                  <strong>Desktop Threat Notifications</strong>
-                  <p class="muted">Highlight critical alerts immediately</p>
-                </div>
-                <label class="switch">
-                  <input type="checkbox" id="settingsNotify" checked />
-                  <span class="slider"></span>
-                </label>
-              </div>
+            <button class="btn" id="progResetBtn" type="button">Reset Progress</button>
+          </div>
+          <div class="grid-2" id="progGrid"></div>
+        </section>
+
+        <!-- REFERENCE -->
+        <section class="view" id="view-reference">
+          <div class="card highlight">
+            <input type="search" class="input" id="refSearch" placeholder="Search security terms (e.g. phishing, MFA, ransomware, Wi-Fi)..." />
+          </div>
+          <div class="grid-3" id="refGrid"></div>
+        </section>
+
+        <!-- REPORTING -->
+        <section class="view" id="view-reporting">
+          <div class="grid-3">
+            <div class="card">
+              <span class="badge">India</span>
+              <h3 style="margin:0.5rem 0 0.35rem;">National Cyber Crime Portal</h3>
+              <p class="muted" style="margin:0 0 0.6rem;">Report financial fraud and cybercrime (Helpline: 1930).</p>
+              <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer" style="color:var(--red);font-weight:700;">cybercrime.gov.in &rarr;</a>
             </div>
+            <div class="card">
+              <span class="badge">United States</span>
+              <h3 style="margin:0.5rem 0 0.35rem;">FBI IC3 &amp; FTC</h3>
+              <p class="muted" style="margin:0 0 0.6rem;">Report internet crimes, scams, and identity theft.</p>
+              <a href="https://www.ic3.gov/" target="_blank" rel="noopener noreferrer" style="color:var(--red);font-weight:700;">ic3.gov &rarr;</a>
+            </div>
+            <div class="card">
+              <span class="badge">United Kingdom</span>
+              <h3 style="margin:0.5rem 0 0.35rem;">Action Fraud</h3>
+              <p class="muted" style="margin:0 0 0.6rem;">UK national reporting center for fraud and cybercrime.</p>
+              <a href="https://www.actionfraud.police.uk/" target="_blank" rel="noopener noreferrer" style="color:var(--red);font-weight:700;">actionfraud.police.uk &rarr;</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQ & ABOUT -->
+        <section class="view" id="view-help">
+          <div class="card highlight">
+            <h3 style="margin:0 0 0.35rem;color:var(--red);">About Shielda</h3>
+            <p class="muted" style="margin:0;">Shielda is a privacy-first cybersecurity and awareness suite. All checks, quizzes, and progress run locally in your browser.</p>
+          </div>
+          <div class="list" id="faqBox"></div>
+        </section>
+
+        <!-- ACCOUNT -->
+        <section class="view" id="view-account">
+          <div class="card highlight" style="max-width:460px;">
+            <h3 style="margin:0 0 0.35rem;">Sign In / Update Profile</h3>
+            <p class="muted" style="margin:0 0 1rem;">Saved locally in your browser.</p>
+            <form id="acctForm" class="list">
+              <input type="text" class="input" id="acctName" placeholder="Display Name" required />
+              <input type="email" class="input" id="acctEmail" placeholder="Email Address" required />
+              <button class="btn btn-red" type="submit">Save &amp; Open Dashboard</button>
+              <span id="acctMsg" style="color:var(--ok);font-weight:600;font-size:0.88rem;"></span>
+            </form>
           </div>
         </section>
       </main>
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script>
+    (() => {
+      const titles = {
+        home: "Home",
+        dashboard: "User Dashboard",
+        awareness: "Awareness Learning",
+        topics: "Safety Modules",
+        quiz: "Quiz & Scenarios",
+        progress: "Progress Tracker",
+        reference: "Reference Guide",
+        reporting: "Official Reporting Resources",
+        help: "FAQ & About Shielda",
+        account: "Account",
+      };
+
+      const sidebar = document.getElementById("sidebar");
+      const backdrop = document.getElementById("backdrop");
+
+      function switchView(id) {
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === id));
+        document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === `view-${id}`));
+        document.getElementById("pageTitle").textContent = titles[id] || "Shielda";
+        sidebar.classList.remove("open");
+        backdrop.classList.remove("show");
+        if (id === "progress") renderProgress();
+      }
+
+      document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.view)));
+      document.querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.jump)));
+      document.getElementById("userChip").addEventListener("click", () => switchView("account"));
+      document.getElementById("menuBtn").addEventListener("click", () => {
+        sidebar.classList.toggle("open");
+        backdrop.classList.toggle("show");
+      });
+      backdrop.addEventListener("click", () => {
+        sidebar.classList.remove("open");
+        backdrop.classList.remove("show");
+      });
+
+      // Dashboard devices
+      const devices = [
+        { id: 1, name: "Work Laptop", os: "Windows 11", ok: true },
+        { id: 2, name: "Personal Phone", os: "Android 16", ok: true },
+        { id: 3, name: "Home Tablet", os: "iPadOS", ok: true },
+      ];
+      function renderDevices() {
+        const active = devices.filter((d) => d.ok).length;
+        document.getElementById("dashDevCount").textContent = `${active} / ${devices.length}`;
+        document.getElementById("dashDevices").innerHTML = devices
+          .map(
+            (d) => `
+          <div class="list-item">
+            <div><strong>${d.name}</strong><div class="muted">${d.os}</div></div>
+            <button class="btn" data-dev="${d.id}" type="button">${d.ok ? "Pause" : "Enable"}</button>
+          </div>`
+          )
+          .join("");
+        document.querySelectorAll("[data-dev]").forEach((b) =>
+          b.addEventListener("click", () => {
+            const dev = devices.find((x) => x.id === Number(b.dataset.dev));
+            if (dev) dev.ok = !dev.ok;
+            renderDevices();
+          })
+        );
+      }
+      document.getElementById("dashScanBtn").addEventListener("click", () => {
+        document.getElementById("dashMsg").textContent = "Quick scan complete — no new threats found.";
+      });
+      document.getElementById("dashLockBtn").addEventListener("click", () => {
+        document.getElementById("dashMsg").textContent = "All connected devices locked (simulated).";
+      });
+      renderDevices();
+
+      // Daily tip & Awareness cards
+      const tips = [
+        "Pause before clicking urgent links — open the official app directly.",
+        "Use a unique 12+ character passphrase for every important account.",
+        "Enable app-based Multi-Factor Authentication (MFA) on email and banking.",
+        "Never share OTP codes or PINs over unsolicited calls or texts.",
+      ];
+      let tipIdx = new Date().getDate() % tips.length;
+      document.getElementById("dailyTipText").textContent = tips[tipIdx];
+      document.getElementById("nextTipBtn").addEventListener("click", () => {
+        tipIdx = (tipIdx + 1) % tips.length;
+        document.getElementById("dailyTipText").textContent = tips[tipIdx];
+      });
+
+      const modules = [
+        { id: "m1", cat: "Phishing", title: "Spotting Phishing Emails", desc: "Check sender domains and hover links before clicking." },
+        { id: "m7", cat: "Phishing", title: "Smishing & Fake Calls", desc: "Never share OTPs or click unexpected delivery links." },
+        { id: "m2", cat: "Passwords", title: "Strong Passphrases", desc: "Use 4+ unrelated words and a password manager." },
+        { id: "m3", cat: "Passwords", title: "Why MFA Matters", desc: "Add a second verification step to block account takeovers." },
+        { id: "m4", cat: "Privacy", title: "Safe Public Wi-Fi", desc: "Avoid sensitive logins on open café or airport networks." },
+        { id: "m6", cat: "Privacy", title: "App Permissions", desc: "Revoke camera, mic, and location access you do not need." },
+        { id: "m5", cat: "Devices", title: "Software Updates", desc: "Turn on auto-updates to patch known security flaws." },
+        { id: "m8", cat: "Devices", title: "Backups & Screen Locks", desc: "Keep encrypted backups and short auto-lock timers." },
+      ];
+      let awDone = new Set(JSON.parse(localStorage.getItem("shielda-awareness-done") || "[]"));
+      let awCat = "all";
+
+      function renderAwareness() {
+        document.getElementById("awProgressLabel").textContent = `${awDone.size} of ${modules.length} modules completed`;
+        document.getElementById("awProgressFill").style.width = `${(awDone.size / modules.length) * 100}%`;
+        const list = modules.filter((m) => awCat === "all" || m.cat === awCat);
+        document.getElementById("awGrid").innerHTML = list
+          .map((m) => {
+            const done = awDone.has(m.id);
+            return `
+          <article class="card" style="${done ? "border-color:#86efac;background:#f0fdf4;" : ""}">
+            <span class="badge">${m.cat}</span>
+            <h3 style="margin:0.5rem 0 0.3rem;font-size:1rem;">${m.title}</h3>
+            <p class="muted" style="margin:0 0 0.8rem;">${m.desc}</p>
+            <button class="btn" data-aw="${m.id}" type="button">${done ? "Completed ✓" : "Mark Complete"}</button>
+          </article>`;
+          })
+          .join("");
+        document.querySelectorAll("[data-aw]").forEach((b) =>
+          b.addEventListener("click", () => {
+            if (awDone.has(b.dataset.aw)) awDone.delete(b.dataset.aw);
+            else awDone.add(b.dataset.aw);
+            localStorage.setItem("shielda-awareness-done", JSON.stringify([...awDone]));
+            renderAwareness();
+          })
+        );
+      }
+      document.querySelectorAll("#awFilters .pill-btn").forEach((b) =>
+        b.addEventListener("click", () => {
+          document.querySelectorAll("#awFilters .pill-btn").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          awCat = b.dataset.cat;
+          renderAwareness();
+        })
+      );
+      renderAwareness();
+
+      // Password checker & Fraud check
+      const pwdInput = document.getElementById("pwdInput");
+      document.getElementById("pwdToggle").addEventListener("click", (e) => {
+        const show = pwdInput.type === "password";
+        pwdInput.type = show ? "text" : "password";
+        e.target.textContent = show ? "Hide" : "Show";
+      });
+      pwdInput.addEventListener("input", () => {
+        const v = pwdInput.value;
+        const score = [v.length >= 12, /[A-Z]/.test(v), /[0-9]/.test(v), /[^A-Za-z0-9]/.test(v)].filter(Boolean).length;
+        document.getElementById("pwdFill").style.width = `${(score / 4) * 100}%`;
+        document.getElementById("pwdLabel").textContent = !v ? "Enter a password (0 / 4)" : `${score <= 1 ? "Weak" : score <= 3 ? "Moderate" : "Strong"} (${score} / 4)`;
+      });
+      document.querySelectorAll(".fraud-cb").forEach((cb) =>
+        cb.addEventListener("change", () => {
+          const n = document.querySelectorAll(".fraud-cb:checked").length;
+          const el = document.getElementById("fraudRisk");
+          el.style.color = n === 0 ? "var(--ok)" : "var(--red)";
+          el.textContent = n === 0 ? "0 warning signs selected." : `${n} warning sign(s) selected — verify independently before acting.`;
+        })
+      );
+
+      // Quiz
+      const quizData = [
+        { q: "An urgent email asks you to click a link to unlock your account. What is safest?", opts: ["Click the link quickly", "Visit the official site via your own bookmark"], ans: 1, exp: "Always navigate directly to official sites." },
+        { q: "Which password habit is strongest?", opts: ["Unique long passphrases in a password manager", "One strong password reused everywhere"], ans: 0, exp: "Unique passphrases prevent cascading breaches." },
+        { q: "A caller asks for your OTP to cancel a charge. What should you do?", opts: ["Share the OTP", "Hang up and call the official bank number"], ans: 1, exp: "Banks never ask for OTPs over unsolicited calls." },
+        { q: "What protects files best against ransomware?", opts: ["Regular offline or encrypted backups", "Opening unknown zip files"], ans: 0, exp: "Clean backups let you recover without paying." },
+      ];
+      let qIdx = 0, qScore = 0;
+      function renderQuiz() {
+        const item = quizData[qIdx];
+        document.getElementById("qCounter").textContent = `Question ${qIdx + 1} of ${quizData.length}`;
+        document.getElementById("qScore").textContent = `Score: ${qScore}`;
+        document.getElementById("qFill").style.width = `${(qIdx / quizData.length) * 100}%`;
+        document.getElementById("qText").textContent = item.q;
+        document.getElementById("qFeedback").textContent = "";
+        const next = document.getElementById("qNextBtn");
+        next.disabled = true;
+        next.textContent = qIdx === quizData.length - 1 ? "Finish Quiz" : "Next Question";
+        const box = document.getElementById("qOptions");
+        box.innerHTML = item.opts.map((o, i) => `<button class="opt-btn" data-qi="${i}" type="button">${o}</button>`).join("");
+        box.querySelectorAll(".opt-btn").forEach((b) =>
+          b.addEventListener("click", () => {
+            const picked = Number(b.dataset.qi);
+            box.querySelectorAll(".opt-btn").forEach((x) => (x.disabled = true));
+            const fb = document.getElementById("qFeedback");
+            if (picked === item.ans) {
+              qScore++;
+              b.classList.add("correct");
+              fb.style.color = "var(--ok)";
+              fb.textContent = `Correct! ${item.exp}`;
+            } else {
+              b.classList.add("wrong");
+              box.querySelectorAll(".opt-btn")[item.ans].classList.add("correct");
+              fb.style.color = "var(--red)";
+              fb.textContent = `Not quite. ${item.exp}`;
+            }
+            document.getElementById("qScore").textContent = `Score: ${qScore}`;
+            next.disabled = false;
+          })
+        );
+      }
+      document.getElementById("qNextBtn").addEventListener("click", () => {
+        qIdx++;
+        if (qIdx < quizData.length) renderQuiz();
+        else {
+          const pct = Math.round((qScore / quizData.length) * 100);
+          const best = Math.max(pct, Number(localStorage.getItem("shielda-quiz-best") || 0));
+          localStorage.setItem("shielda-quiz-best", String(best));
+          document.getElementById("qFill").style.width = "100%";
+          document.getElementById("qText").textContent = `Quiz Complete! You scored ${qScore} / ${quizData.length} (${pct}%). Best: ${best}%.`;
+          document.getElementById("qOptions").innerHTML = "";
+          document.getElementById("qFeedback").textContent = "";
+          qIdx = -1;
+          qScore = 0;
+          document.getElementById("qNextBtn").textContent = "Retake Quiz";
+        }
+      });
+      renderQuiz();
+
+      // Progress
+      function renderProgress() {
+        const aw = awDone.size;
+        const quizBest = Math.min(100, Number(localStorage.getItem("shielda-quiz-best") || 0));
+        const pct = Math.round(((aw / modules.length) * 0.7 + (quizBest / 100) * 0.3) * 100);
+        document.getElementById("progOverallFill").style.width = `${pct}%`;
+        document.getElementById("progOverallMeta").textContent = `${pct}% overall (${aw}/${modules.length} modules, best quiz ${quizBest}%)`;
+        document.getElementById("progGrid").innerHTML = `
+          <div class="card"><strong>Awareness Modules</strong><p class="muted">${aw} / ${modules.length} completed</p></div>
+          <div class="card"><strong>Best Quiz Score</strong><p class="muted">${quizBest}%</p></div>`;
+      }
+      document.getElementById("progResetBtn").addEventListener("click", () => {
+        awDone.clear();
+        localStorage.removeItem("shielda-awareness-done");
+        localStorage.removeItem("shielda-quiz-best");
+        renderAwareness();
+        renderProgress();
+      });
+
+      // Reference guide
+      const refs = [
+        { term: "Phishing", desc: "Fake emails or texts impersonating trusted brands to steal logins.", tip: "Verify the sender domain." },
+        { term: "MFA", desc: "A second verification step beyond your password.", tip: "Prefer authenticator apps." },
+        { term: "Ransomware", desc: "Malware that locks files and demands payment.", tip: "Keep offline backups." },
+        { term: "Public Wi-Fi", desc: "Unencrypted open networks in cafés or airports.", tip: "Avoid banking on open Wi-Fi." },
+        { term: "Passphrase", desc: "4+ unrelated words forming a long password.", tip: "Use a password manager." },
+        { term: "Identity Theft", desc: "Unauthorized use of your personal or financial details.", tip: "Monitor bank statements." },
+      ];
+      function renderRefs(q = "") {
+        const term = q.trim().toLowerCase();
+        const list = refs.filter((r) => !term || r.term.toLowerCase().includes(term) || r.desc.toLowerCase().includes(term));
+        document.getElementById("refGrid").innerHTML = list
+          .map((r) => `<article class="card"><h3 style="margin:0 0 0.3rem;color:var(--red);">${r.term}</h3><p class="muted" style="margin:0 0 0.5rem;">${r.desc}</p><strong style="font-size:0.84rem;">Tip: ${r.tip}</strong></article>`)
+          .join("");
+      }
+      document.getElementById("refSearch").addEventListener("input", (e) => renderRefs(e.target.value));
+      renderRefs();
+
+      // FAQ
+      const faqs = [
+        { q: "Does Shielda send my data to a server?", a: "No. Everything runs locally in your browser using localStorage." },
+        { q: "What makes a password strong?", a: "Length (12+ characters or 4+ random words) and uniqueness per site." },
+        { q: "What if I clicked a suspicious link?", a: "Disconnect, contact your bank if needed, change passwords, and enable MFA." },
+      ];
+      document.getElementById("faqBox").innerHTML = faqs
+        .map((f) => `<div class="faq-item"><button class="faq-q" type="button"><span>${f.q}</span><span>+</span></button><div class="faq-a">${f.a}</div></div>`)
+        .join("");
+      document.querySelectorAll(".faq-q").forEach((b) =>
+        b.addEventListener("click", () => b.closest(".faq-item").classList.toggle("open"))
+      );
+
+      // Account
+      const savedName = localStorage.getItem("shielda-user-name") || "Dharshan";
+      const savedEmail = localStorage.getItem("shielda-user-email") || "user@shielda.local";
+      document.getElementById("acctName").value = savedName;
+      document.getElementById("acctEmail").value = savedEmail;
+      document.getElementById("userNameTop").textContent = savedName;
+      document.getElementById("userAvatar").textContent = savedName.charAt(0).toUpperCase();
+
+      document.getElementById("acctForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("acctName").value.trim();
+        const email = document.getElementById("acctEmail").value.trim();
+        localStorage.setItem("shielda-user-name", name);
+        localStorage.setItem("shielda-user-email", email);
+        document.getElementById("userNameTop").textContent = name;
+        document.getElementById("userAvatar").textContent = name.charAt(0).toUpperCase();
+        document.getElementById("acctMsg").textContent = "Saved!";
+        switchView("dashboard");
+      });
+    })();
+  </script>
 </body>
 </html>

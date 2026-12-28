@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shielda — Security Awareness Quiz</title>
+  <style>
+    :root {
+      --red: #dc2626;
+      --red-dark: #b91c1c;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --white: #ffffff;
+      --bg: #f9fafb;
+      --ink: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --radius: 16px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+      background: linear-gradient(180deg, var(--red-soft) 0%, var(--bg) 50%);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(820px, 92%);
+      margin: 0 auto;
+    }
+
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .nav-inner {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    main {
+      padding: 2.5rem 0 3.5rem;
+    }
+
+    .quiz-card {
+      background: var(--white);
+      border: 1px solid var(--red-border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: 0 18px 40px rgba(220, 38, 38, 0.08);
+    }
+
+    .top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--red);
+      margin-bottom: 0.65rem;
+    }
+
+    .progress-track {
+      height: 9px;
+      background: var(--red-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--red);
+      transition: width 0.25s ease;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0 0 1.2rem;
+    }
+
+    .options {
+      display: grid;
+      gap: 0.7rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .opt-btn.correct {
+      border-color: #22c55e;
+      background: var(--ok-bg);
+      color: var(--ok);
+      font-weight: 700;
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--red);
+      background: var(--red-soft);
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .feedback {
+      font-size: 0.92rem;
+      margin-bottom: 1.25rem;
+      min-height: 1.3em;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.65rem;
+    }
+
+    .btn {
+      padding: 0.65rem 1.25rem;
+      border-radius: 10px;
+      border: none;
+      background: var(--red);
+      color: var(--white);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--red-dark);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .result-box {
+      text-align: center;
+      padding: 1rem 0;
+    }
+
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: var(--red-soft);
+      border: 4px solid var(--red);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 1rem;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--red);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="landing.html" aria-label="Shielda home">
+        <img src="shielda-logo.svg" alt="Shielda" height="34" />
+      </a>
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="landing.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="awareness.html">Awareness</a>
+        <a href="quiz.html" class="active">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="quiz-card">
+      <div id="quizArea">
+        <div class="top-meta">
+          <span id="qCounter">Question 1 of 6</span>
+          <span id="topicTag">Phishing</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <p class="question-text" id="questionText"></p>
+        <div class="options" id="optionsBox"></div>
+        <div class="feedback" id="feedback" role="status"></div>
+        <div class="actions">
+          <button class="btn" id="nextBtn" type="button" disabled>Next Question</button>
+        </div>
+      </div>
+
+      <div id="resultArea" class="result-box hidden">
+        <div class="score-circle" id="scoreCircle">0%</div>
+        <h1 id="resultTitle">Quiz Complete</h1>
+        <p id="resultSub" style="color:var(--muted);margin:0 0 1.25rem;"></p>
+        <p id="bestScore" style="font-size:0.88rem;font-weight:600;color:var(--red);margin:0 0 1.25rem;"></p>
+        <button class="btn" id="retryBtn" type="button">Retake Quiz</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        topic: "Phishing",
+        q: "You receive an urgent email claiming your account will be locked unless you click a link immediately. What is the safest move?",
+        options: [
+          "Click the link and sign in right away",
+          "Visit the official website directly using your own bookmark",
+          "Reply to the email asking if it is real",
+        ],
+        answer: 1,
+        explanation: "Never click urgent links in unexpected messages; go directly to the official site instead.",
+      },
+      {
+        topic: "Passwords",
+        q: "Which password approach provides the strongest protection?",
+        options: [
+          "A short word with a number added at the end",
+          "One strong password reused across all websites",
+          "Unique long passphrases stored in a password manager",
+        ],
+        answer: 2,
+        explanation: "Unique passphrases prevent a breach on one site from compromising your other accounts.",
+      },
+      {
+        topic: "Online Fraud",
+        q: "A caller claiming to be bank support asks for your one-time password (OTP) to cancel a charge. What should you do?",
+        options: [
+          "Hang up and call the official number on the back of your card",
+          "Read the OTP to them quickly",
+          "Forward the SMS to their number",
+        ],
+        answer: 0,
+        explanation: "Legitimate banks never ask for OTP codes or PINs over unsolicited calls.",
+      },
+      {
+        topic: "Social Media",
+        q: "Which detail is safest NOT to share publicly on social media?",
+        options: [
+          "Your favorite movie",
+          "Your home address and real-time travel location",
+          "A book recommendation",
+        ],
+        answer: 1,
+        explanation: "Oversharing personal location or identity details increases the risk of fraud and impersonation.",
+      },
+      {
+        topic: "Malware",
+        q: "What is the best defense against ransomware locking your files?",
+        options: [
+          "Ignoring software updates",
+          "Maintaining regular offline or encrypted backups",
+          "Opening every zip attachment carefully",
+        ],
+        answer: 1,
+        explanation: "Clean backups let you recover your data without paying attackers.",
+      },
+      {
+        topic: "Privacy",
+        q: "When installing a new mobile app, which permission practice is best?",
+        options: [
+          "Allow all permissions by default",
+          "Grant only the permissions the app actually needs to work",
+          "Never review permissions after installation",
+        ],
+        answer: 1,
+        explanation: "Limiting app permissions reduces unnecessary exposure of your personal data.",
+      },
+    ];
+
+    let idx = 0;
+    let score = 0;
+
+    const quizArea = document.getElementById("quizArea");
+    const resultArea = document.getElementById("resultArea");
+    const qCounter = document.getElementById("qCounter");
+    const topicTag = document.getElementById("topicTag");
+    const progressFill = document.getElementById("progressFill");
+    const questionText = document.getElementById("questionText");
+    const optionsBox = document.getElementById("optionsBox");
+    const feedback = document.getElementById("feedback");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function renderQuestion() {
+      const item = questions[idx];
+      qCounter.textContent = `Question ${idx + 1} of ${questions.length}`;
+      topicTag.textContent = item.topic;
+      progressFill.style.width = `${(idx / questions.length) * 100}%`;
+      questionText.textContent = item.q;
+      feedback.textContent = "";
+      nextBtn.disabled = true;
+      nextBtn.textContent = idx === questions.length - 1 ? "See Results" : "Next Question";
+
+      optionsBox.innerHTML = item.options
+        .map((opt, i) => `<button class="opt-btn" type="button" data-i="${i}">${opt}</button>`)
+        .join("");
+
+      optionsBox.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const picked = Number(btn.dataset.i);
+          const all = optionsBox.querySelectorAll(".opt-btn");
+          all.forEach((b) => (b.disabled = true));
+          if (picked === item.answer) {
+            score++;
+            btn.classList.add("correct");
+            feedback.style.color = "var(--ok)";
+            feedback.textContent = `Correct! ${item.explanation}`;
+          } else {
+            btn.classList.add("wrong");
+            all[item.answer].classList.add("correct");
+            feedback.style.color = "var(--red)";
+            feedback.textContent = `Not quite. ${item.explanation}`;
+          }
+          nextBtn.disabled = false;
+        });
+      });
+    }
+
+    function showResults() {
+      quizArea.classList.add("hidden");
+      resultArea.classList.remove("hidden");
+      const pct = Math.round((score / questions.length) * 100);
+      document.getElementById("scoreCircle").textContent = `${pct}%`;
+      document.getElementById("resultTitle").textContent =
+        pct >= 80 ? "Great Job!" : pct >= 50 ? "Good Effort!" : "Keep Learning!";
+      document.getElementById("resultSub").textContent =
+        `You answered ${score} out of ${questions.length} questions correctly.`;
+
+      const prevBest = Number(localStorage.getItem("shielda-quiz-best") || 0);
+      const best = Math.max(prevBest, pct);
+      localStorage.setItem("shielda-quiz-best", String(best));
+      document.getElementById("bestScore").textContent = `Best score: ${best}%`;
+    }
+
+    nextBtn.addEventListener("click", () => {
+      idx++;
+      if (idx < questions.length) renderQuestion();
+      else showResults();
+    });
+
+    document.getElementById("retryBtn").addEventListener("click", () => {
+      idx = 0;
+      score = 0;
+      resultArea.classList.add("hidden");
+      quizArea.classList.remove("hidden");
+      renderQuestion();
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>

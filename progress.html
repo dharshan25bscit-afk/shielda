@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shielda — Learning Progress Tracker</title>
+  <style>
+    :root {
+      --red: #dc2626;
+      --red-dark: #b91c1c;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --white: #ffffff;
+      --bg: #f9fafb;
+      --ink: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --ok: #15803d;
+      --radius: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1040px, 92%);
+      margin: 0 auto;
+    }
+
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .hero {
+      padding: 2.75rem 0 1.75rem;
+      background: linear-gradient(180deg, var(--red-soft) 0%, var(--bg) 100%);
+    }
+
+    .hero h1 {
+      margin: 0 0 0.45rem;
+      font-size: clamp(1.9rem, 3.6vw, 2.5rem);
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    main {
+      padding: 1.5rem 0 3rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+    }
+
+    .overall-card {
+      border-color: var(--red-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .overall-pct {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--red);
+      line-height: 1;
+    }
+
+    .progress-track {
+      height: 11px;
+      background: var(--red-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.55rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--red);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.1rem;
+    }
+
+    .tracker-card h2 {
+      margin: 0 0 0.25rem;
+      font-size: 1.05rem;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 0.9rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 9px;
+      border: 1.5px solid var(--red-border);
+      background: var(--white);
+      color: var(--red);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--red-soft);
+    }
+
+    .btn-red {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+    }
+
+    .btn-red:hover {
+      background: var(--red-dark);
+    }
+
+    @media (max-width: 720px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="landing.html" aria-label="Shielda home">
+        <img src="shielda-logo.svg" alt="Shielda" height="34" />
+      </a>
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="landing.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="awareness.html">Awareness</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="scenarios.html">Scenarios</a>
+        <a href="progress.html" class="active">Progress</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Learning Progress Tracker</h1>
+      <p>Track your completed awareness modules, safety checklists, and best quiz score in one place.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="card overall-card">
+      <div style="flex:1;min-width:240px;">
+        <strong>Overall Completion</strong>
+        <div class="progress-track"><div class="progress-fill" id="overallFill"></div></div>
+        <span id="overallMeta" style="font-size:0.85rem;color:var(--muted);">Loading progress...</span>
+      </div>
+      <div style="text-align:right;">
+        <div class="overall-pct" id="overallPct">0%</div>
+        <button class="btn" id="resetBtn" type="button">Reset Progress</button>
+      </div>
+    </div>
+
+    <div class="grid" id="trackerGrid"></div>
+  </main>
+
+  <script>
+    function readArrayCount(key) {
+      try {
+        const val = JSON.parse(localStorage.getItem(key) || "[]");
+        return Array.isArray(val) ? val.length : 0;
+      } catch {
+        return 0;
+      }
+    }
+
+    function renderTracker() {
+      const awarenessDone = readArrayCount("shielda-awareness-done");
+      const socialDone = readArrayCount("shielda-social-audit");
+      const privacyDone = readArrayCount("shielda-privacy-habits");
+      const upstanderDone = readArrayCount("shielda-upstander");
+      const quizBest = Math.min(100, Number(localStorage.getItem("shielda-quiz-best") || 0));
+
+      const items = [
+        { title: "Awareness Learning Cards", done: awarenessDone, total: 8, unit: "modules", href: "awareness.html" },
+        { title: "Social Media Privacy Audit", done: socialDone, total: 5, unit: "checks", href: "social-media-awareness.html" },
+        { title: "Online Privacy Habits", done: privacyDone, total: 5, unit: "habits", href: "privacy-learning.html" },
+        { title: "Cyberbullying Upstander Actions", done: upstanderDone, total: 4, unit: "actions", href: "cyberbullying.html" },
+        { title: "Best Quiz Score", done: quizBest, total: 100, unit: "%", href: "quiz.html" },
+      ];
+
+      const totalDone = awarenessDone + socialDone + privacyDone + upstanderDone;
+      const totalItems = 8 + 5 + 5 + 4;
+      const pct = Math.round(((totalDone / totalItems) * 0.8 + (quizBest / 100) * 0.2) * 100);
+
+      document.getElementById("overallPct").textContent = `${pct}%`;
+      document.getElementById("overallFill").style.width = `${pct}%`;
+      document.getElementById("overallMeta").textContent =
+        `${totalDone} of ${totalItems} checklist/module items completed • Best quiz score: ${quizBest}%`;
+
+      document.getElementById("trackerGrid").innerHTML = items
+        .map((it) => {
+          const itemPct = Math.round((Math.min(it.done, it.total) / it.total) * 100);
+          return `
+        <article class="card tracker-card">
+          <h2>${it.title}</h2>
+          <div class="meta">
+            <span>${it.done} / ${it.total} ${it.unit}</span>
+            <strong>${itemPct}%</strong>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${itemPct}%"></div></div>
+          <a href="${it.href}" class="btn">Open Module &rarr;</a>
+        </article>`;
+        })
+        .join("");
+    }
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("Reset all saved learning progress in this browser?")) return;
+      [
+        "shielda-awareness-done",
+        "shielda-social-audit",
+        "shielda-privacy-habits",
+        "shielda-upstander",
+        "shielda-quiz-best",
+      ].forEach((k) => localStorage.removeItem(k));
+      renderTracker();
+    });
+
+    renderTracker();
+  </script>
+</body>
+</html>

@@ -380,6 +380,14 @@
           <div class="progress-fill" id="progressFill"></div>
         </div>
       </div>
+
+      <div class="progress-card" style="margin-top:0.9rem;border-left:4px solid var(--red);" aria-label="Daily awareness tip">
+        <div style="flex:1;min-width:220px;">
+          <span class="tag" style="margin-bottom:0.35rem;display:inline-block;">Daily Awareness Tip</span>
+          <p id="dailyTipText" style="margin:0;color:var(--ink);font-weight:600;font-size:0.95rem;"></p>
+        </div>
+        <button class="btn" id="nextTipBtn" type="button">Next Tip</button>
+      </div>
     </div>
   </section>
 
@@ -521,6 +529,22 @@
       const res = document.getElementById("quizResult");
       res.style.color = score === 3 ? "var(--ok)" : "var(--red)";
       res.textContent = `You scored ${score} / 3${score === 3 ? " — great security instincts!" : " — review the modules above and try again."}`;
+    });
+
+    const dailyTips = [
+      "Pause before clicking urgent links — open the official app or website directly instead.",
+      "Use a unique passphrase of 4 unrelated words for every important account.",
+      "Turn on Multi-Factor Authentication (MFA) on email and banking logins first.",
+      "Never share OTP codes, PINs, or passwords over unexpected phone calls or texts.",
+      "Update your phone, browser, and laptop regularly to patch known security flaws.",
+      "Review app permissions monthly and revoke camera, mic, or location access you do not need.",
+    ];
+    let tipIdx = new Date().getDate() % dailyTips.length;
+    const dailyTipText = document.getElementById("dailyTipText");
+    dailyTipText.textContent = dailyTips[tipIdx];
+    document.getElementById("nextTipBtn").addEventListener("click", () => {
+      tipIdx = (tipIdx + 1) % dailyTips.length;
+      dailyTipText.textContent = dailyTips[tipIdx];
     });
 
     renderModules();

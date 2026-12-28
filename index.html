@@ -589,6 +589,7 @@
               <p id="dailyTipText" style="margin:0.35rem 0 0;font-weight:600;"></p>
             </div>
             <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <button class="btn" id="listenTipBtn" type="button">🔊 Listen</button>
               <button class="btn btn-red" id="saveTipBtn" type="button">Save Tip</button>
               <button class="btn" id="nextTipBtn" type="button">Next Tip</button>
             </div>
@@ -927,6 +928,18 @@
         renderSavedTips();
       });
 
+      function speakText(text) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = currentLang === "ta" ? "ta-IN" : "en-US";
+        window.speechSynthesis.speak(u);
+      }
+
+      document.getElementById("listenTipBtn").addEventListener("click", () => {
+        speakText(tips[tipIdx]);
+      });
+
       document.getElementById("nextTipBtn").addEventListener("click", () => {
         tipIdx = (tipIdx + 1) % tips.length;
         renderDailyTip();
@@ -960,10 +973,19 @@
             <span class="badge">${m.cat}</span>
             <h3 style="margin:0.5rem 0 0.3rem;font-size:1rem;">${m.title}</h3>
             <p class="muted" style="margin:0 0 0.8rem;">${m.desc}</p>
-            <button class="btn" data-aw="${m.id}" type="button">${done ? "Completed ✓" : "Mark Complete"}</button>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <button class="btn" data-aw="${m.id}" type="button">${done ? "Completed ✓" : "Mark Complete"}</button>
+              <button class="btn" data-speak="${m.id}" type="button">🔊 Listen</button>
+            </div>
           </article>`;
           })
           .join("");
+        document.querySelectorAll("[data-speak]").forEach((b) =>
+          b.addEventListener("click", () => {
+            const mod = modules.find((m) => m.id === b.dataset.speak);
+            if (mod) speakText(`${mod.title}. ${mod.desc}`);
+          })
+        );
         document.querySelectorAll("[data-aw]").forEach((b) =>
           b.addEventListener("click", () => {
             if (awDone.has(b.dataset.aw)) awDone.delete(b.dataset.aw);

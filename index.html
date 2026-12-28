@@ -517,6 +517,7 @@
         <button class="nav-btn" data-view="progress" type="button">Progress Tracker</button>
         <button class="nav-btn" data-view="reference" type="button">Reference Guide</button>
         <button class="nav-btn" data-view="reporting" type="button">Reporting Resources</button>
+        <button class="nav-btn" data-view="assistant" type="button">Safety Assistant</button>
         <button class="nav-btn" data-view="help" type="button">FAQ &amp; About</button>
         <button class="nav-btn" data-view="account" type="button">Sign In / Register</button>
       </nav>
@@ -736,6 +737,31 @@
           </div>
         </section>
 
+        <!-- SAFETY ASSISTANT -->
+        <section class="view" id="view-assistant">
+          <div class="card highlight">
+            <h3 style="margin:0 0 0.35rem;color:var(--red);">Shielda Cyber Safety Assistant</h3>
+            <p class="muted" style="margin:0 0 0.85rem;">Ask a question about phishing, passwords, scams, Wi-Fi, malware, or reporting cybercrime.</p>
+            <div class="pill-row" id="chatChips" style="margin-bottom:0.85rem;">
+              <button class="pill-btn" data-q="How do I spot phishing?" type="button">Spot phishing?</button>
+              <button class="pill-btn" data-q="What makes a strong password?" type="button">Strong password?</button>
+              <button class="pill-btn" data-q="I clicked a suspicious link" type="button">Clicked a bad link</button>
+              <button class="pill-btn" data-q="Is public Wi-Fi safe?" type="button">Public Wi-Fi?</button>
+              <button class="pill-btn" data-q="How do I report cybercrime?" type="button">Report cybercrime?</button>
+            </div>
+            <div id="chatMessages" class="list" style="max-height:340px;overflow-y:auto;padding:0.75rem;border:1px solid var(--border);border-radius:12px;background:var(--bg);margin-bottom:0.85rem;">
+              <div class="card" style="padding:0.75rem 0.95rem;border-color:var(--red-border);">
+                <strong style="color:var(--red);font-size:0.82rem;">Shielda Assistant</strong>
+                <p style="margin:0.2rem 0 0;font-size:0.9rem;">Hi! Ask me any cyber safety question or tap a quick topic above.</p>
+              </div>
+            </div>
+            <form id="chatForm" style="display:flex;gap:0.5rem;">
+              <input type="text" class="input" id="chatInput" placeholder="Ask a cyber safety question..." required autocomplete="off" />
+              <button class="btn btn-red" type="submit">Send</button>
+            </form>
+          </div>
+        </section>
+
         <!-- FAQ & ABOUT -->
         <section class="view" id="view-help">
           <div class="card highlight">
@@ -778,7 +804,7 @@
 
       const i18n = {
         en: {
-          nav: { home: "Home", dashboard: "User Dashboard", awareness: "Awareness Learning", topics: "Safety Modules", quiz: "Quiz & Scenarios", progress: "Progress Tracker", reference: "Reference Guide", reporting: "Reporting Resources", help: "FAQ & About", account: "Sign In / Register" },
+          nav: { home: "Home", dashboard: "User Dashboard", awareness: "Awareness Learning", topics: "Safety Modules", quiz: "Quiz & Scenarios", progress: "Progress Tracker", reference: "Reference Guide", reporting: "Reporting Resources", assistant: "Safety Assistant", help: "FAQ & About", account: "Sign In / Register" },
           heroTitle: "Protect every device with <span>Shielda</span>.",
           heroSub: "One unified, responsive application for your security dashboard, awareness modules, interactive quizzes, searchable reference guide, and official reporting resources.",
           openDash: "Open Dashboard",
@@ -787,7 +813,7 @@
           langBtn: "தமிழ்",
         },
         ta: {
-          nav: { home: "முகப்பு", dashboard: "பயனர் டாஷ்போர்டு", awareness: "விழிப்புணர்வு கற்றல்", topics: "பாதுகாப்பு தொகுதிகள்", quiz: "வினாடி வினா", progress: "முன்னேற்றம்", reference: "குறிப்பு வழிகாட்டி", reporting: "புகார் வளங்கள்", help: "கேள்விகள் & பற்றி", account: "உள்நுழை / பதிவு" },
+          nav: { home: "முகப்பு", dashboard: "பயனர் டாஷ்போர்டு", awareness: "விழிப்புணர்வு கற்றல்", topics: "பாதுகாப்பு தொகுதிகள்", quiz: "வினாடி வினா", progress: "முன்னேற்றம்", reference: "குறிப்பு வழிகாட்டி", reporting: "புகார் வளங்கள்", assistant: "பாதுகாப்பு உதவியாளர்", help: "கேள்விகள் & பற்றி", account: "உள்நுழை / பதிவு" },
           heroTitle: "<span>Shielda</span> மூலம் ஒவ்வொரு சாதனத்தையும் பாதுகாக்கவும்.",
           heroSub: "உங்கள் பாதுகாப்பு டாஷ்போர்டு, விழிப்புணர்வு பாடங்கள், வினாடி வினா, குறிப்பு வழிகாட்டி மற்றும் அதிகாரப்பூர்வ புகார் வளங்களுக்கான ஒருங்கிணைந்த செயலி.",
           openDash: "டாஷ்போர்டு திற",
@@ -833,6 +859,7 @@
         progress: "Progress Tracker",
         reference: "Reference Guide",
         reporting: "Official Reporting Resources",
+        assistant: "Safety Assistant",
         help: "FAQ & About Shielda",
         account: "Account",
       };
@@ -1211,6 +1238,62 @@
         document.getElementById("userAvatar").textContent = name.charAt(0).toUpperCase();
         document.getElementById("acctMsg").textContent = "Saved!";
         switchView("dashboard");
+      });
+
+      // Cyber Safety Assistant
+      function getAssistantReply(q) {
+        const text = q.toLowerCase();
+        if (text.includes("phish") || text.includes("email") || text.includes("sms")) {
+          return "Check the real sender domain, watch for artificial urgency, and never click unexpected links. Open the official website or app directly instead.";
+        }
+        if (text.includes("password") || text.includes("mfa") || text.includes("2fa")) {
+          return "Use a unique 12+ character passphrase (4+ unrelated words) for every account, store them in a password manager, and enable app-based Multi-Factor Authentication (MFA).";
+        }
+        if (text.includes("click") || text.includes("link") || text.includes("otp") || text.includes("scam") || text.includes("fraud")) {
+          return "Disconnect from the site immediately. If you shared financial details or an OTP, call your bank using the official number on your card, change your passwords, and enable MFA.";
+        }
+        if (text.includes("wi-fi") || text.includes("wifi") || text.includes("public")) {
+          return "Avoid banking or sensitive logins on open public Wi-Fi. Switch to mobile data or use HTTPS/VPN connections.";
+        }
+        if (text.includes("malware") || text.includes("virus") || text.includes("ransomware")) {
+          return "Keep your OS and browser updated, install apps only from official stores, avoid unknown attachments, and maintain regular offline or encrypted backups.";
+        }
+        if (text.includes("report") || text.includes("police") || text.includes("cybercrime")) {
+          return "Save screenshots, URLs, and transaction IDs, then report through official portals like cybercrime.gov.in (India), ic3.gov (US), or actionfraud.police.uk (UK).";
+        }
+        if (text.includes("bully") || text.includes("harass") || text.includes("social")) {
+          return "Do not engage with hostile messages. Take screenshots with dates, block and report the account on the platform, and reach out to someone you trust.";
+        }
+        return "Good question! General rule: pause before clicking urgent links, use unique passphrases with MFA, keep devices updated, and verify requests through an independent channel.";
+      }
+
+      function appendChat(sender, text, isUser) {
+        const box = document.getElementById("chatMessages");
+        const div = document.createElement("div");
+        div.className = "card";
+        div.style.padding = "0.75rem 0.95rem";
+        if (!isUser) div.style.borderColor = "var(--red-border)";
+        div.innerHTML = `<strong style="color:${isUser ? "var(--ink)" : "var(--red)"};font-size:0.82rem;">${sender}</strong><p style="margin:0.2rem 0 0;font-size:0.9rem;">${text.replace(/</g, "&lt;")}</p>`;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function askAssistant(q) {
+        appendChat("You", q, true);
+        appendChat("Shielda Assistant", getAssistantReply(q), false);
+      }
+
+      document.getElementById("chatForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("chatInput");
+        const q = input.value.trim();
+        if (!q) return;
+        input.value = "";
+        askAssistant(q);
+      });
+
+      document.querySelectorAll("#chatChips [data-q]").forEach((btn) => {
+        btn.addEventListener("click", () => askAssistant(btn.dataset.q));
       });
 
       applyLanguage(currentLang);

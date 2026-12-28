@@ -518,6 +518,7 @@
         <button class="nav-btn" data-view="reference" type="button">Reference Guide</button>
         <button class="nav-btn" data-view="reporting" type="button">Reporting Resources</button>
         <button class="nav-btn" data-view="assistant" type="button">Safety Assistant</button>
+        <button class="nav-btn" data-view="news" type="button">Security News</button>
         <button class="nav-btn" data-view="help" type="button">FAQ &amp; About</button>
         <button class="nav-btn" data-view="account" type="button">Sign In / Register</button>
       </nav>
@@ -762,6 +763,24 @@
           </div>
         </section>
 
+        <!-- SECURITY NEWS -->
+        <section class="view" id="view-news">
+          <div class="card highlight" style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+            <div>
+              <h3 style="margin:0 0 0.25rem;color:var(--red);">Recent Cybersecurity News</h3>
+              <span class="muted" id="newsUpdated">Updated today • Curated advisories</span>
+            </div>
+            <div class="pill-row" id="newsFilters">
+              <button class="pill-btn active" data-ncat="all" type="button">All</button>
+              <button class="pill-btn" data-ncat="Advisories" type="button">Advisories</button>
+              <button class="pill-btn" data-ncat="Scams" type="button">Scams</button>
+              <button class="pill-btn" data-ncat="Privacy" type="button">Privacy</button>
+              <button class="pill-btn" data-ncat="Updates" type="button">Updates</button>
+            </div>
+          </div>
+          <div class="grid-2" id="newsGrid"></div>
+        </section>
+
         <!-- FAQ & ABOUT -->
         <section class="view" id="view-help">
           <div class="card highlight">
@@ -804,7 +823,7 @@
 
       const i18n = {
         en: {
-          nav: { home: "Home", dashboard: "User Dashboard", awareness: "Awareness Learning", topics: "Safety Modules", quiz: "Quiz & Scenarios", progress: "Progress Tracker", reference: "Reference Guide", reporting: "Reporting Resources", assistant: "Safety Assistant", help: "FAQ & About", account: "Sign In / Register" },
+          nav: { home: "Home", dashboard: "User Dashboard", awareness: "Awareness Learning", topics: "Safety Modules", quiz: "Quiz & Scenarios", progress: "Progress Tracker", reference: "Reference Guide", reporting: "Reporting Resources", assistant: "Safety Assistant", news: "Security News", help: "FAQ & About", account: "Sign In / Register" },
           heroTitle: "Protect every device with <span>Shielda</span>.",
           heroSub: "One unified, responsive application for your security dashboard, awareness modules, interactive quizzes, searchable reference guide, and official reporting resources.",
           openDash: "Open Dashboard",
@@ -813,7 +832,7 @@
           langBtn: "தமிழ்",
         },
         ta: {
-          nav: { home: "முகப்பு", dashboard: "பயனர் டாஷ்போர்டு", awareness: "விழிப்புணர்வு கற்றல்", topics: "பாதுகாப்பு தொகுதிகள்", quiz: "வினாடி வினா", progress: "முன்னேற்றம்", reference: "குறிப்பு வழிகாட்டி", reporting: "புகார் வளங்கள்", assistant: "பாதுகாப்பு உதவியாளர்", help: "கேள்விகள் & பற்றி", account: "உள்நுழை / பதிவு" },
+          nav: { home: "முகப்பு", dashboard: "பயனர் டாஷ்போர்டு", awareness: "விழிப்புணர்வு கற்றல்", topics: "பாதுகாப்பு தொகுதிகள்", quiz: "வினாடி வினா", progress: "முன்னேற்றம்", reference: "குறிப்பு வழிகாட்டி", reporting: "புகார் வளங்கள்", assistant: "பாதுகாப்பு உதவியாளர்", news: "பாதுகாப்பு செய்திகள்", help: "கேள்விகள் & பற்றி", account: "உள்நுழை / பதிவு" },
           heroTitle: "<span>Shielda</span> மூலம் ஒவ்வொரு சாதனத்தையும் பாதுகாக்கவும்.",
           heroSub: "உங்கள் பாதுகாப்பு டாஷ்போர்டு, விழிப்புணர்வு பாடங்கள், வினாடி வினா, குறிப்பு வழிகாட்டி மற்றும் அதிகாரப்பூர்வ புகார் வளங்களுக்கான ஒருங்கிணைந்த செயலி.",
           openDash: "டாஷ்போர்டு திற",
@@ -860,6 +879,7 @@
         reference: "Reference Guide",
         reporting: "Official Reporting Resources",
         assistant: "Safety Assistant",
+        news: "Recent Cybersecurity News",
         help: "FAQ & About Shielda",
         account: "Account",
       };
@@ -1295,6 +1315,43 @@
       document.querySelectorAll("#chatChips [data-q]").forEach((btn) => {
         btn.addEventListener("click", () => askAssistant(btn.dataset.q));
       });
+
+      // Recent Cybersecurity News
+      const newsItems = [
+        { cat: "Advisories", date: "Dec 2026", title: "Critical Browser Security Updates Released", summary: "Major browsers patched zero-day vulnerabilities affecting JavaScript engines. Restart your browser to apply updates.", action: "Check Settings > About to confirm you are on the latest version." },
+        { cat: "Scams", date: "Dec 2026", title: "Surge in Fake Delivery & Toll SMS Phishing", summary: "Attackers are sending urgent text messages claiming unpaid parcel or toll fees with lookalike links.", action: "Delete unexpected SMS links and verify directly in the official app." },
+        { cat: "Privacy", date: "Dec 2026", title: "App Permission Audits Recommended for Mobile Users", summary: "Security researchers found several utility apps requesting unnecessary background location and contact access.", action: "Review phone app permissions and revoke unused access." },
+        { cat: "Updates", date: "Dec 2026", title: "Passkey Adoption Grows Across Major Platforms", summary: "More email and banking services now support passkeys, reducing reliance on SMS codes and passwords.", action: "Enable passkeys or app-based MFA on your primary accounts." },
+      ];
+      let newsCat = "all";
+      function renderNews() {
+        const list = newsItems.filter((n) => newsCat === "all" || n.cat === newsCat);
+        document.getElementById("newsGrid").innerHTML = list
+          .map(
+            (n) => `
+          <article class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
+              <span class="badge">${n.cat}</span>
+              <span class="muted">${n.date}</span>
+            </div>
+            <h3 style="margin:0 0 0.35rem;font-size:1.05rem;">${n.title}</h3>
+            <p class="muted" style="margin:0 0 0.65rem;">${n.summary}</p>
+            <div style="padding:0.55rem 0.75rem;border-left:3px solid var(--red);background:var(--bg);border-radius:6px;font-size:0.84rem;">
+              <strong style="color:var(--red);">Takeaway:</strong> ${n.action}
+            </div>
+          </article>`
+          )
+          .join("");
+      }
+      document.querySelectorAll("#newsFilters [data-ncat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#newsFilters [data-ncat]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          newsCat = btn.dataset.ncat;
+          renderNews();
+        });
+      });
+      renderNews();
 
       applyLanguage(currentLang);
     })();

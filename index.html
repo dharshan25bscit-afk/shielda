@@ -706,7 +706,14 @@
               <div class="progress-track"><div class="progress-fill" id="progOverallFill"></div></div>
               <span class="muted" id="progOverallMeta">0%</span>
             </div>
-            <button class="btn" id="progResetBtn" type="button">Reset Progress</button>
+            <div style="display:flex;align-items:center;gap:0.75rem;">
+              <span class="badge ok" id="progPointsBadge" style="font-size:0.9rem;padding:0.35rem 0.75rem;">0 pts</span>
+              <button class="btn" id="progResetBtn" type="button">Reset Progress</button>
+            </div>
+          </div>
+          <div class="card highlight">
+            <h3 style="margin:0 0 0.65rem;color:var(--red);">Earned Badges &amp; Rewards</h3>
+            <div class="grid-4" id="badgesGrid"></div>
           </div>
           <div class="grid-2" id="progGrid"></div>
         </section>
@@ -1217,15 +1224,36 @@
       });
       renderQuiz();
 
-      // Progress
+      // Progress & Rewards
       function renderProgress() {
         const aw = awDone.size;
         const quizBest = Math.min(100, Number(localStorage.getItem("shielda-quiz-best") || 0));
         const quizLast = Math.min(100, Number(localStorage.getItem("shielda-quiz-last") || 0));
         const quizAttempts = Number(localStorage.getItem("shielda-quiz-attempts") || 0);
         const pct = Math.round(((aw / modules.length) * 0.7 + (quizBest / 100) * 0.3) * 100);
+        const points = aw * 25 + (quizBest >= 80 ? 50 : 0);
+
         document.getElementById("progOverallFill").style.width = `${pct}%`;
         document.getElementById("progOverallMeta").textContent = `${pct}% overall (${aw}/${modules.length} lessons, best quiz ${quizBest}%)`;
+        document.getElementById("progPointsBadge").textContent = `${points} pts`;
+
+        const badges = [
+          { icon: "🛡️", name: "First Step", desc: "Complete 1 lesson", unlocked: aw >= 1 },
+          { icon: "🧭", name: "Topic Explorer", desc: "Complete 4 lessons", unlocked: aw >= 4 },
+          { icon: "🏆", name: "Cyber Guardian", desc: "Complete all 8 lessons", unlocked: aw >= modules.length },
+          { icon: "⭐", name: "Quiz Ace", desc: "Score 80%+ on quiz", unlocked: quizBest >= 80 },
+        ];
+        document.getElementById("badgesGrid").innerHTML = badges
+          .map(
+            (b) => `
+          <div class="card" style="text-align:center;opacity:${b.unlocked ? "1" : "0.45"};border-color:${b.unlocked ? "var(--ok)" : "var(--border)"};">
+            <div style="font-size:1.8rem;margin-bottom:0.25rem;">${b.icon}</div>
+            <strong style="display:block;font-size:0.95rem;">${b.name}</strong>
+            <span class="muted" style="font-size:0.8rem;">${b.desc}</span>
+            <div style="margin-top:0.45rem;"><span class="badge ${b.unlocked ? "ok" : ""}">${b.unlocked ? "Unlocked" : "Locked"}</span></div>
+          </div>`
+          )
+          .join("");
 
         const completedLessons = modules.filter((m) => awDone.has(m.id));
         const lessonsHtml = completedLessons.length

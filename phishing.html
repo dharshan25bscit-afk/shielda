@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shielda — Phishing Awareness</title>
+  <style>
+    :root {
+      --red: #dc2626;
+      --red-dark: #b91c1c;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --white: #ffffff;
+      --bg: #f9fafb;
+      --ink: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --radius: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .hero {
+      padding: 3rem 0 2rem;
+      background: linear-gradient(180deg, var(--red-soft) 0%, var(--bg) 100%);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 620px;
+    }
+
+    section {
+      padding: 1.75rem 0;
+    }
+
+    h2.sec-title {
+      margin: 0 0 1rem;
+      font-size: 1.35rem;
+    }
+
+    .flags-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+
+    .card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+      color: var(--red);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Simulator */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .email-card {
+      background: var(--white);
+      border: 1px solid var(--red-border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .email-meta {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.84rem;
+    }
+
+    .email-meta div {
+      margin-bottom: 0.2rem;
+    }
+
+    .email-body {
+      font-size: 0.9rem;
+      color: var(--ink);
+      flex: 1;
+    }
+
+    .email-actions {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .btn {
+      padding: 0.5rem 0.95rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--red-border);
+      background: var(--white);
+      color: var(--red);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--red-soft);
+    }
+
+    .btn-red {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+    }
+
+    .btn-red:hover {
+      background: var(--red-dark);
+    }
+
+    .feedback {
+      font-size: 0.86rem;
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    .feedback.ok { color: var(--ok); }
+    .feedback.err { color: var(--red); }
+
+    /* Steps */
+    .steps-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.94rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 0;
+      margin-top: 1.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 900px) {
+      .flags-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .flags-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 0.85rem;
+        font-size: 0.86rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="landing.html" aria-label="Shielda home">
+        <img src="shielda-logo.svg" alt="Shielda" height="34" />
+      </a>
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="landing.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="awareness.html">Awareness</a>
+        <a href="phishing.html" class="active">Phishing</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="container">
+      <span class="badge">Educational Guide</span>
+      <h1>Phishing Awareness</h1>
+      <p>Learn how to recognize deceptive emails, fake links, and urgent scams before they put your accounts at risk.</p>
+    </div>
+  </div>
+
+  <main class="container">
+    <section>
+      <h2 class="sec-title">4 Common Red Flags</h2>
+      <div class="flags-grid">
+        <div class="card">
+          <h3>Lookalike Senders</h3>
+          <p>Subtle typos in the sender domain (like <code>support@sh1elda.test</code> instead of the official domain).</p>
+        </div>
+        <div class="card">
+          <h3>Artificial Urgency</h3>
+          <p>Pressure to act immediately or risk losing access, money, or an important delivery.</p>
+        </div>
+        <div class="card">
+          <h3>Mismatched Links</h3>
+          <p>Links whose visible text looks safe but point somewhere completely different on hover.</p>
+        </div>
+        <div class="card">
+          <h3>Unexpected Files</h3>
+          <p>Surprise invoices, zip archives, or documents asking you to enable macros.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec-title">Spot the Phish (Practice Examples)</h2>
+      <div class="sim-grid" id="simGrid"></div>
+    </section>
+
+    <section>
+      <div class="card">
+        <h2 class="sec-title" style="margin-bottom:0.65rem;">If You Clicked a Suspicious Link</h2>
+        <ol class="steps-list">
+          <li><strong>Disconnect</strong> from the site and close the browser tab immediately.</li>
+          <li><strong>Change your password</strong> on the real, official website (and anywhere else you reused it).</li>
+          <li><strong>Enable MFA</strong> using an authenticator app or security key.</li>
+          <li><strong>Scan your device</strong> and monitor account activity for unfamiliar sign-ins.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Shielda — Educational phishing examples use fictional <code>.test</code> domains.
+    </div>
+  </footer>
+
+  <script>
+    const samples = [
+      {
+        id: "s1",
+        from: "security-alert@pay-verify-now.test",
+        subject: "URGENT: Account suspended in 2 hours!",
+        body: "Dear Customer, unusual activity was detected. Click http://pay-verify-now.test/login immediately to keep your account open.",
+        isPhish: true,
+        reason: "Phishing: lookalike sender domain, generic greeting, and urgent pressure to click a link.",
+      },
+      {
+        id: "s2",
+        from: "no-reply@shielda.test",
+        subject: "Your weekly security summary",
+        body: "Hi Dharshan, your weekly summary is ready. Sign in directly through your saved Shielda bookmark to review it.",
+        isPhish: false,
+        reason: "Safe pattern: no urgency, no suspicious link, and tells you to visit the official app directly.",
+      },
+    ];
+
+    const grid = document.getElementById("simGrid");
+    grid.innerHTML = samples
+      .map(
+        (s) => `
+      <article class="email-card">
+        <div class="email-meta">
+          <div><strong>From:</strong> <code>${s.from}</code></div>
+          <div><strong>Subject:</strong> ${s.subject}</div>
+        </div>
+        <div class="email-body">${s.body}</div>
+        <div class="email-actions">
+          <button class="btn btn-red" data-id="${s.id}" data-guess="phish" type="button">Report Phishing</button>
+          <button class="btn" data-id="${s.id}" data-guess="safe" type="button">Looks Safe</button>
+        </div>
+        <div class="feedback" id="fb-${s.id}" role="status"></div>
+      </article>`
+      )
+      .join("");
+
+    grid.querySelectorAll("button[data-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sample = samples.find((s) => s.id === btn.dataset.id);
+        const pickedPhish = btn.dataset.guess === "phish";
+        const correct = pickedPhish === sample.isPhish;
+        const fb = document.getElementById(`fb-${sample.id}`);
+        fb.className = `feedback ${correct ? "ok" : "err"}`;
+        fb.textContent = `${correct ? "Correct! " : "Not quite. "}${sample.reason}`;
+      });
+    });
+  </script>
+</body>
+</html>

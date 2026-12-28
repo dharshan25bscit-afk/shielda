@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shielda — Frequently Asked Questions</title>
+  <style>
+    :root {
+      --red: #dc2626;
+      --red-dark: #b91c1c;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --white: #ffffff;
+      --bg: #f9fafb;
+      --ink: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(980px, 92%);
+      margin: 0 auto;
+    }
+
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .nav-inner {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 0.88rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .hero {
+      padding: 2.75rem 0 2rem;
+      background: linear-gradient(180deg, var(--red-soft) 0%, var(--bg) 100%);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.45rem;
+      font-size: clamp(1.9rem, 3.6vw, 2.55rem);
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 620px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin: 1.5rem 0 1.25rem;
+    }
+
+    .filter-btn {
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 0.85rem;
+      padding-bottom: 3rem;
+    }
+
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .faq-item.open {
+      border-color: var(--red-border);
+    }
+
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      padding: 1.05rem 1.25rem;
+      border: none;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .faq-q:hover {
+      background: var(--red-soft);
+    }
+
+    .faq-icon {
+      color: var(--red);
+      font-size: 1.25rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 1.25rem 1.1rem;
+      color: var(--muted);
+      font-size: 0.93rem;
+      border-top: 1px solid var(--border);
+      padding-top: 0.85rem;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 620px) {
+      .nav-links {
+        gap: 0.55rem;
+        font-size: 0.76rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="landing.html" aria-label="Shielda home">
+        <img src="shielda-logo.svg" alt="Shielda" height="34" />
+      </a>
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="landing.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="awareness.html">Awareness</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="reference-guide.html">Reference</a>
+        <a href="reporting-resources.html">Reporting</a>
+        <a href="faq.html" class="active">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="badge">Help Center</span>
+      <h1>Frequently Asked Questions</h1>
+      <p>Quick answers about Shielda, online safety habits, and what to do if something looks suspicious.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="filters" role="group" aria-label="Filter FAQs">
+      <button class="filter-btn active" data-cat="all" type="button">All</button>
+      <button class="filter-btn" data-cat="Shielda" type="button">Shielda</button>
+      <button class="filter-btn" data-cat="Passwords" type="button">Passwords &amp; MFA</button>
+      <button class="filter-btn" data-cat="Scams" type="button">Phishing &amp; Scams</button>
+    </div>
+
+    <div class="faq-list" id="faqList"></div>
+  </main>
+
+  <footer>
+    <div class="container">&copy; 2026 Shielda — Frequently Asked Questions.</div>
+  </footer>
+
+  <script>
+    const faqs = [
+      {
+        cat: "Shielda",
+        q: "Does Shielda send my passwords or quiz data to a server?",
+        a: "No. All tools in this web app—including the password strength checker, checklists, and quiz progress—run locally in your browser using localStorage.",
+      },
+      {
+        cat: "Shielda",
+        q: "How is my learning progress saved?",
+        a: "Your completed modules, checklists, and best quiz score are stored in your browser's localStorage and summarized on the Learning Progress Tracker page.",
+      },
+      {
+        cat: "Passwords",
+        q: "What makes a password strong?",
+        a: "Length matters most: use at least 12 characters (or a passphrase of 4+ unrelated words), avoid reusing passwords across sites, and store them in a password manager.",
+      },
+      {
+        cat: "Passwords",
+        q: "Why should I enable Multi-Factor Authentication (MFA)?",
+        a: "MFA adds a second verification step (like an authenticator app or security key) so a leaked password alone is not enough to break into your account.",
+      },
+      {
+        cat: "Scams",
+        q: "How can I tell if an email or text is phishing?",
+        a: "Look for artificial urgency, mismatched or misspelled sender domains, generic greetings, and links that do not match the official website.",
+      },
+      {
+        cat: "Scams",
+        q: "What should I do if I already clicked a suspicious link or shared an OTP?",
+        a: "Disconnect from the site, contact your bank using the official number on your card, change your passwords, enable MFA, and report the incident using official portals.",
+      },
+    ];
+
+    let activeCat = "all";
+    const faqList = document.getElementById("faqList");
+
+    function renderFaqs() {
+      const list = faqs.filter((f) => activeCat === "all" || f.cat === activeCat);
+      faqList.innerHTML = list
+        .map(
+          (f, i) => `
+        <article class="faq-item ${i === 0 ? "open" : ""}">
+          <button class="faq-q" type="button" aria-expanded="${i === 0 ? "true" : "false"}">
+            <span>${f.q}</span>
+            <span class="faq-icon" aria-hidden="true">${i === 0 ? "−" : "+"}</span>
+          </button>
+          <div class="faq-a">${f.a}</div>
+        </article>`
+        )
+        .join("");
+
+      faqList.querySelectorAll(".faq-q").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".faq-item");
+          const isOpen = item.classList.toggle("open");
+          btn.setAttribute("aria-expanded", String(isOpen));
+          btn.querySelector(".faq-icon").textContent = isOpen ? "−" : "+";
+        });
+      });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        renderFaqs();
+      });
+    });
+
+    renderFaqs();
+  </script>
+</body>
+</html>
